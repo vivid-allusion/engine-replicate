@@ -1,0 +1,77 @@
+id = "magnet"
+label = "MAGNeT"
+category = "AUD"
+platform = "replicate"
+endpoint = "lucataco/magnet:e8e2ecd4a1dabb58924aa8300b668290cafae166dd36baf65dad9875877de50e"
+description = "MAGNeT: music and sounds from a description."
+
+[params.model]
+label = "Model"
+type = "select"
+default = "facebook/magnet-small-10secs"
+options = [
+  { value = "facebook/magnet-small-10secs", label = "facebook/magnet-small-10secs" },
+  { value = "facebook/magnet-medium-10secs", label = "facebook/magnet-medium-10secs" },
+  { value = "facebook/magnet-small-30secs", label = "facebook/magnet-small-30secs" },
+  { value = "facebook/magnet-medium-30secs", label = "facebook/magnet-medium-30secs" },
+  { value = "facebook/audio-magnet-small", label = "facebook/audio-magnet-small" },
+  { value = "facebook/audio-magnet-medium", label = "facebook/audio-magnet-medium" },
+]
+
+[params.variations]
+label = "Variations"
+type = "integer"
+default = 3
+min = 1
+max = 4
+
+[params.span_score]
+label = "Span Score"
+type = "select"
+default = "prod-stride1"
+options = [
+  { value = "max-nonoverlap", label = "max-nonoverlap" },
+  { value = "prod-stride1", label = "prod-stride1" },
+]
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 3
+
+[params.top_p]
+label = "Top P"
+type = "number"
+default = 0.9
+min = 0
+max = 1
+
+[params.max_cfg]
+label = "Max Cfg"
+type = "number"
+default = 10
+
+[params.min_cfg]
+label = "Min Cfg"
+type = "number"
+default = 1
+
+[params.decoding_steps_stage_1]
+label = "Decoding Steps Stage 1"
+type = "integer"
+default = 20
+
+[params.decoding_steps_stage_2]
+label = "Decoding Steps Stage 2"
+type = "integer"
+default = 10
+
+[params.decoding_steps_stage_3]
+label = "Decoding Steps Stage 3"
+type = "integer"
+default = 10
+
+[params.decoding_steps_stage_4]
+label = "Decoding Steps Stage 4"
+type = "integer"
+default = 10

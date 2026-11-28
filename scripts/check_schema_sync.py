@@ -38,6 +38,8 @@ REPO_ROOT = SCRIPT_DIR.parent
 ENDPOINTS_DIR = REPO_ROOT / "engine_replicate" / "endpoints"
 # Defaults chosen on purpose: the server's is speech translation, ours is text to speech.
 DEFAULT_OVERRIDES = {("seamless-communication", "task_name"): "T2ST (Text to Speech translation)"}
+# The server types these as plain strings, but they take a file's URL.
+URL_INPUTS_TYPED_AS_TEXT = {"audio_url"}
 
 
 def resolve_refs(node: Any, root: dict, seen: set[str] | None = None) -> Any:
@@ -189,7 +191,7 @@ def check_toml(toml_path: Path, props: dict, required: list[str]) -> list[str]:
     if primary:
         if primary not in props:
             errors.append(f"image_url_param '{primary}' does not exist server-side")
-        elif not is_media(props[primary]):
+        elif not is_media(props[primary]) and primary not in URL_INPUTS_TYPED_AS_TEXT:
             errors.append(f"image_url_param '{primary}' is not a media (uri) input")
 
     for slot in slots:

@@ -1,0 +1,114 @@
+id = "musicgen-stereo-chord"
+label = "MusicGen Stereo Chord"
+category = "AUD"
+platform = "replicate"
+endpoint = "sakemin/musicgen-stereo-chord:fbdc5ef7200220ed300015d9b4fd3f8e620f84547e970b23aa2be7f2ff366a5b"
+description = "MusicGen Stereo Chord: stereo music following a chord progression."
+
+[general]
+image_url_param = "audio_chords"
+
+[params.model_version]
+label = "Model Version"
+type = "select"
+default = "stereo-chord-large"
+options = [
+  { value = "chord", label = "chord" },
+  { value = "chord-large", label = "chord-large" },
+  { value = "stereo-chord", label = "stereo-chord" },
+  { value = "stereo-chord-large", label = "stereo-chord-large" },
+]
+
+[params.text_chords]
+label = "Text Chords"
+type = "text"
+optional = true
+
+[params.bpm]
+label = "Bpm"
+type = "number"
+optional = true
+
+[params.time_sig]
+label = "Time Sig"
+type = "text"
+default = "4/4"
+
+[params.audio_start]
+label = "Audio Start"
+type = "integer"
+default = 0
+min = 0
+
+[params.audio_end]
+label = "Audio End"
+type = "integer"
+min = 0
+optional = true
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 8
+
+[params.continuation]
+label = "Continuation"
+type = "boolean"
+default = false
+
+[params.multi_band_diffusion]
+label = "Multi Band Diffusion"
+type = "boolean"
+default = false
+
+[params.normalization_strategy]
+label = "Normalization Strategy"
+type = "select"
+default = "loudness"
+options = [
+  { value = "loudness", label = "loudness" },
+  { value = "clip", label = "clip" },
+  { value = "peak", label = "peak" },
+  { value = "rms", label = "rms" },
+]
+
+[params.chroma_coefficient]
+label = "Chroma Coefficient"
+type = "number"
+default = 1
+min = 0.5
+max = 2.5
+
+[params.top_k]
+label = "Top K"
+type = "integer"
+default = 250
+
+[params.top_p]
+label = "Top P"
+type = "number"
+default = 0
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 1
+
+[params.classifier_free_guidance]
+label = "Classifier Free Guidance"
+type = "integer"
+default = 3
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "wav"
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true

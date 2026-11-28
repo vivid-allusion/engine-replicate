@@ -1,0 +1,32 @@
+id = "stable-audio-2.5"
+label = "Stable Audio 2.5"
+category = "AUD"
+platform = "replicate"
+endpoint = "stability-ai/stable-audio-2.5"
+description = "Stable Audio 2.5: music and sound from a description."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+
+[params.steps]
+label = "Steps"
+type = "integer"
+default = 8
+min = 4
+max = 8
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 190
+min = 1
+max = 190
+
+[params.cfg_scale]
+label = "Cfg Scale"
+type = "number"
+default = 1
+min = 1
+max = 25

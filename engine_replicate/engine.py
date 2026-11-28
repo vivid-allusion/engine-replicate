@@ -25,8 +25,8 @@ _EMBEDDED_TIMESTAMP_RE = re.compile(r"(?<![0-9])[0-9]{6}_[0-9]{6}(?![0-9])")
 _URL_LIST_SLOT_SUFFIXES = ("_urls", "_images", "_videos", "_audios")
 
 _AUDIO_EXTENSIONS = (".wav", ".mp3", ".flac", ".ogg", ".opus", ".m4a", ".aac", ".pcm")
-# Speech models that answer with named fields: the sound, and the words beside it.
-_SOUND_FIELDS = ("audio_output", "generated_audio", "audio_out")
+# Audio models that answer with named fields: the sound, and the words or spectrogram beside it.
+_SOUND_FIELDS = ("audio_output", "generated_audio", "audio_out", "audio", "wav")
 _TRANSCRIPT_FIELDS = ("text_output", "whisper_transcript_orig_audio")
 
 _MASKED = "***MASKED***"

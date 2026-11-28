@@ -1,0 +1,92 @@
+id = "musicgen-remixer"
+label = "MusicGen Remixer"
+category = "AUD"
+platform = "replicate"
+endpoint = "sakemin/musicgen-remixer:0b769f28e399c7c30e4f2360691b9b11c294183e9ab2fd9f3398127b556c86d7"
+description = "MusicGen Remixer: remix a song into a new style."
+
+[general]
+image_url_param = "music_input"
+
+[params.model_version]
+label = "Model Version"
+type = "select"
+default = "stereo-chord"
+options = [
+  { value = "stereo-chord", label = "stereo-chord" },
+  { value = "stereo-chord-large", label = "stereo-chord-large" },
+  { value = "chord", label = "chord" },
+  { value = "chord-large", label = "chord-large" },
+]
+
+[params.multi_band_diffusion]
+label = "Multi Band Diffusion"
+type = "boolean"
+default = false
+
+[params.normalization_strategy]
+label = "Normalization Strategy"
+type = "select"
+default = "loudness"
+options = [
+  { value = "loudness", label = "loudness" },
+  { value = "clip", label = "clip" },
+  { value = "peak", label = "peak" },
+  { value = "rms", label = "rms" },
+]
+
+[params.beat_sync_threshold]
+label = "Beat Sync Threshold"
+type = "number"
+optional = true
+
+[params.large_chord_voca]
+label = "Large Chord Voca"
+type = "boolean"
+default = true
+
+[params.chroma_coefficient]
+label = "Chroma Coefficient"
+type = "number"
+default = 1
+min = 0.5
+max = 2
+
+[params.top_k]
+label = "Top K"
+type = "integer"
+default = 250
+
+[params.top_p]
+label = "Top P"
+type = "number"
+default = 0
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 1
+
+[params.classifier_free_guidance]
+label = "Classifier Free Guidance"
+type = "integer"
+default = 3
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "wav"
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+]
+
+[params.return_instrumental]
+label = "Return Instrumental"
+type = "boolean"
+default = false
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true

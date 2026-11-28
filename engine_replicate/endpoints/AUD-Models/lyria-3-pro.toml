@@ -1,0 +1,14 @@
+id = "lyria-3-pro"
+label = "Lyria 3 Pro"
+category = "AUD"
+platform = "replicate"
+endpoint = "google/lyria-3-pro"
+description = "Lyria 3 Pro: full songs from a description and pictures."
+
+[general]
+slots = ["images"]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true

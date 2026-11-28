@@ -1,0 +1,14 @@
+id = "lyria-3"
+label = "Lyria 3"
+category = "AUD"
+platform = "replicate"
+endpoint = "google/lyria-3"
+description = "Lyria 3: music clips from a description and pictures."
+
+[general]
+slots = ["images"]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true

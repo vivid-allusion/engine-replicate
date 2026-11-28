@@ -1,0 +1,23 @@
+id = "lyria-3.5"
+label = "Lyria 3.5"
+category = "AUD"
+platform = "replicate"
+endpoint = "google/lyria-3.5"
+description = "Lyria 3.5: songs from a description and pictures."
+
+[general]
+slots = ["images"]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+]

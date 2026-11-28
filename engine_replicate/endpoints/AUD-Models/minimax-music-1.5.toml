@@ -1,0 +1,52 @@
+id = "minimax-music-1.5"
+label = "MiniMax Music 1.5"
+category = "AUD"
+platform = "replicate"
+endpoint = "minimax/music-1.5"
+description = "MiniMax Music 1.5: songs from a style description and lyrics."
+
+[params.lyrics]
+label = "Lyrics"
+type = "text"
+
+[params.sample_rate]
+label = "Sample Rate"
+type = "select"
+default = 44100
+options = [
+  { value = 16000, label = "16000" },
+  { value = 24000, label = "24000" },
+  { value = 32000, label = "32000" },
+  { value = 44100, label = "44100" },
+]
+
+[params.bitrate]
+label = "Bitrate"
+type = "select"
+default = 256000
+options = [
+  { value = 32000, label = "32000" },
+  { value = 64000, label = "64000" },
+  { value = 128000, label = "128000" },
+  { value = 256000, label = "256000" },
+]
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+  { value = "pcm", label = "pcm" },
+]
+
+[params.audio_format]
+label = "Audio Format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+  { value = "pcm", label = "pcm" },
+]

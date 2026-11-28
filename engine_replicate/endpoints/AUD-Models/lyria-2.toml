@@ -1,0 +1,16 @@
+id = "lyria-2"
+label = "Lyria 2"
+category = "AUD"
+platform = "replicate"
+endpoint = "google/lyria-2"
+description = "Lyria 2: music from a description."
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+optional = true
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true

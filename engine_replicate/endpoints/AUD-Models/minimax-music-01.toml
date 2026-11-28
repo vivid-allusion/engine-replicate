@@ -1,0 +1,42 @@
+id = "minimax-music-01"
+label = "MiniMax Music 01"
+category = "AUD"
+platform = "replicate"
+endpoint = "minimax/music-01"
+description = "MiniMax Music 01: songs from lyrics and reference sounds."
+
+[general]
+prompt_param = "lyrics"
+slots = ["song_file", "voice_file", "instrumental_file"]
+
+[params.voice_id]
+label = "Voice Id"
+type = "text"
+optional = true
+
+[params.instrumental_id]
+label = "Instrumental Id"
+type = "text"
+optional = true
+
+[params.sample_rate]
+label = "Sample Rate"
+type = "select"
+default = 44100
+options = [
+  { value = 16000, label = "16000" },
+  { value = 24000, label = "24000" },
+  { value = 32000, label = "32000" },
+  { value = 44100, label = "44100" },
+]
+
+[params.bitrate]
+label = "Bitrate"
+type = "select"
+default = 256000
+options = [
+  { value = 32000, label = "32000" },
+  { value = 64000, label = "64000" },
+  { value = 128000, label = "128000" },
+  { value = 256000, label = "256000" },
+]

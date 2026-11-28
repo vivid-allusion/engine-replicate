@@ -1,0 +1,70 @@
+id = "musicgen-looper"
+label = "MusicGen Looper"
+category = "AUD"
+platform = "replicate"
+endpoint = "andreasjansson/musicgen-looper:f8140d0457c2b39ad8728a80736fea9a67a0ec0cd37b35f40b68cce507db2366"
+description = "MusicGen Looper: fixed-tempo loops from a description."
+
+[params.bpm]
+label = "Bpm"
+type = "number"
+default = 140
+min = 40
+max = 300
+
+[params.variations]
+label = "Variations"
+type = "integer"
+default = 4
+min = 1
+max = 20
+
+[params.max_duration]
+label = "Max Duration"
+type = "integer"
+default = 8
+min = 2
+max = 20
+
+[params.model_version]
+label = "Model Version"
+type = "select"
+default = "medium"
+options = [
+  { value = "medium", label = "medium" },
+  { value = "large", label = "large" },
+]
+
+[params.top_k]
+label = "Top K"
+type = "integer"
+default = 250
+
+[params.top_p]
+label = "Top P"
+type = "number"
+default = 0
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 1
+
+[params.classifier_free_guidance]
+label = "Classifier Free Guidance"
+type = "integer"
+default = 3
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "wav"
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+default = -1

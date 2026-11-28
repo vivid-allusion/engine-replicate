@@ -1,0 +1,31 @@
+id = "elevenlabs-music"
+label = "ElevenLabs Music"
+category = "AUD"
+platform = "replicate"
+endpoint = "elevenlabs/music"
+description = "ElevenLabs Music: songs and instrumentals from a description."
+
+[params.music_length_ms]
+label = "Music Length Ms"
+type = "integer"
+default = 10000
+min = 5000
+max = 300000
+
+[params.force_instrumental]
+label = "Force Instrumental"
+type = "boolean"
+default = true
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3_standard"
+options = [
+  { value = "mp3_standard", label = "mp3_standard" },
+  { value = "mp3_high_quality", label = "mp3_high_quality" },
+  { value = "wav_16khz", label = "wav_16khz" },
+  { value = "wav_22khz", label = "wav_22khz" },
+  { value = "wav_24khz", label = "wav_24khz" },
+  { value = "wav_cd_quality", label = "wav_cd_quality" },
+]

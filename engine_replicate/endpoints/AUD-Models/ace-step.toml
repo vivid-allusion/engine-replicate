@@ -1,0 +1,101 @@
+id = "ace-step"
+label = "ACE-Step"
+category = "AUD"
+platform = "replicate"
+endpoint = "lucataco/ace-step:280fc4f9ee507577f880a167f639c02622421d8fecf492454320311217b688f1"
+description = "ACE-Step: music from style tags and lyrics."
+
+[general]
+prompt_param = "tags"
+
+[params.lyrics]
+label = "Lyrics"
+type = "text"
+optional = true
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 60
+min = 1
+max = 240
+
+[params.number_of_steps]
+label = "Number Of Steps"
+type = "integer"
+default = 60
+min = 10
+max = 200
+
+[params.seed]
+label = "Seed"
+type = "integer"
+default = -1
+
+[params.scheduler]
+label = "Scheduler"
+type = "select"
+default = "euler"
+options = [
+  { value = "euler", label = "euler" },
+  { value = "heun", label = "heun" },
+]
+
+[params.guidance_type]
+label = "Guidance Type"
+type = "select"
+default = "apg"
+options = [
+  { value = "apg", label = "apg" },
+  { value = "cfg", label = "cfg" },
+  { value = "cfg_star", label = "cfg_star" },
+]
+
+[params.granularity_scale]
+label = "Granularity Scale"
+type = "number"
+default = 10
+min = -100
+max = 100
+
+[params.guidance_interval]
+label = "Guidance Interval"
+type = "number"
+default = 0.5
+min = 0
+max = 1
+
+[params.guidance_interval_decay]
+label = "Guidance Interval Decay"
+type = "number"
+default = 0
+min = 0
+max = 1
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 15
+min = 0
+max = 30
+
+[params.min_guidance_scale]
+label = "Min Guidance Scale"
+type = "number"
+default = 3
+min = 0
+max = 100
+
+[params.tag_guidance_scale]
+label = "Tag Guidance Scale"
+type = "number"
+default = 0
+min = 0
+max = 10
+
+[params.lyric_guidance_scale]
+label = "Lyric Guidance Scale"
+type = "number"
+default = 0
+min = 0
+max = 10

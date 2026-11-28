@@ -1,0 +1,46 @@
+id = "flux-music"
+label = "Flux Music"
+category = "AUD"
+platform = "replicate"
+endpoint = "zsxkib/flux-music:eebfed4a1749bb1172f005f71fac5a1e0377502ec149c9d02b56ac1de3aa9f07"
+description = "Flux Music: music from a description."
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = "low quality, gentle"
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 7
+min = 0
+max = 20
+
+[params.model_version]
+label = "Model Version"
+type = "select"
+default = "base"
+options = [
+  { value = "small", label = "small" },
+  { value = "base", label = "base" },
+  { value = "large", label = "large" },
+  { value = "giant", label = "giant" },
+]
+
+[params.steps]
+label = "Steps"
+type = "integer"
+default = 50
+min = 1
+max = 200
+
+[params.save_spectrogram]
+label = "Save Spectrogram"
+type = "boolean"
+default = false
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
