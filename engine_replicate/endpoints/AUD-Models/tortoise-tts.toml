@@ -1,0 +1,159 @@
+id = "tortoise-tts"
+label = "Tortoise TTS"
+category = "AUD"
+platform = "replicate"
+endpoint = "afiaka87/tortoise-tts:e9658de4b325863c4fcdc12d94bb7c9b54cbfe351b7ca1b36860008172b91c71"
+description = "Tortoise TTS: text to speech."
+
+[general]
+prompt_param = "text"
+slots = ["custom_voice"]
+
+[params.voice_a]
+label = "Voice A"
+type = "select"
+default = "random"
+options = [
+  { value = "angie", label = "angie" },
+  { value = "cond_latent_example", label = "cond_latent_example" },
+  { value = "deniro", label = "deniro" },
+  { value = "freeman", label = "freeman" },
+  { value = "halle", label = "halle" },
+  { value = "lj", label = "lj" },
+  { value = "myself", label = "myself" },
+  { value = "pat2", label = "pat2" },
+  { value = "snakes", label = "snakes" },
+  { value = "tom", label = "tom" },
+  { value = "train_daws", label = "train_daws" },
+  { value = "train_dreams", label = "train_dreams" },
+  { value = "train_grace", label = "train_grace" },
+  { value = "train_lescault", label = "train_lescault" },
+  { value = "weaver", label = "weaver" },
+  { value = "applejack", label = "applejack" },
+  { value = "daniel", label = "daniel" },
+  { value = "emma", label = "emma" },
+  { value = "geralt", label = "geralt" },
+  { value = "jlaw", label = "jlaw" },
+  { value = "mol", label = "mol" },
+  { value = "pat", label = "pat" },
+  { value = "rainbow", label = "rainbow" },
+  { value = "tim_reynolds", label = "tim_reynolds" },
+  { value = "train_atkins", label = "train_atkins" },
+  { value = "train_dotrice", label = "train_dotrice" },
+  { value = "train_empire", label = "train_empire" },
+  { value = "train_kennard", label = "train_kennard" },
+  { value = "train_mouse", label = "train_mouse" },
+  { value = "william", label = "william" },
+  { value = "random", label = "random" },
+  { value = "custom_voice", label = "custom_voice" },
+  { value = "disabled", label = "disabled" },
+]
+description = "Selects the voice to use for generation. Use `random` to select a random voice. Use `custom_voice` to use a custom voice."
+
+[params.voice_b]
+label = "Voice B"
+type = "select"
+default = "disabled"
+options = [
+  { value = "angie", label = "angie" },
+  { value = "cond_latent_example", label = "cond_latent_example" },
+  { value = "deniro", label = "deniro" },
+  { value = "freeman", label = "freeman" },
+  { value = "halle", label = "halle" },
+  { value = "lj", label = "lj" },
+  { value = "myself", label = "myself" },
+  { value = "pat2", label = "pat2" },
+  { value = "snakes", label = "snakes" },
+  { value = "tom", label = "tom" },
+  { value = "train_daws", label = "train_daws" },
+  { value = "train_dreams", label = "train_dreams" },
+  { value = "train_grace", label = "train_grace" },
+  { value = "train_lescault", label = "train_lescault" },
+  { value = "weaver", label = "weaver" },
+  { value = "applejack", label = "applejack" },
+  { value = "daniel", label = "daniel" },
+  { value = "emma", label = "emma" },
+  { value = "geralt", label = "geralt" },
+  { value = "jlaw", label = "jlaw" },
+  { value = "mol", label = "mol" },
+  { value = "pat", label = "pat" },
+  { value = "rainbow", label = "rainbow" },
+  { value = "tim_reynolds", label = "tim_reynolds" },
+  { value = "train_atkins", label = "train_atkins" },
+  { value = "train_dotrice", label = "train_dotrice" },
+  { value = "train_empire", label = "train_empire" },
+  { value = "train_kennard", label = "train_kennard" },
+  { value = "train_mouse", label = "train_mouse" },
+  { value = "william", label = "william" },
+  { value = "random", label = "random" },
+  { value = "custom_voice", label = "custom_voice" },
+  { value = "disabled", label = "disabled" },
+]
+description = "(Optional) Create new voice from averaging the latents for `voice_a`, `voice_b` and `voice_c`. Use `disabled` to disable voice mixing."
+
+[params.voice_c]
+label = "Voice C"
+type = "select"
+default = "disabled"
+options = [
+  { value = "angie", label = "angie" },
+  { value = "cond_latent_example", label = "cond_latent_example" },
+  { value = "deniro", label = "deniro" },
+  { value = "freeman", label = "freeman" },
+  { value = "halle", label = "halle" },
+  { value = "lj", label = "lj" },
+  { value = "myself", label = "myself" },
+  { value = "pat2", label = "pat2" },
+  { value = "snakes", label = "snakes" },
+  { value = "tom", label = "tom" },
+  { value = "train_daws", label = "train_daws" },
+  { value = "train_dreams", label = "train_dreams" },
+  { value = "train_grace", label = "train_grace" },
+  { value = "train_lescault", label = "train_lescault" },
+  { value = "weaver", label = "weaver" },
+  { value = "applejack", label = "applejack" },
+  { value = "daniel", label = "daniel" },
+  { value = "emma", label = "emma" },
+  { value = "geralt", label = "geralt" },
+  { value = "jlaw", label = "jlaw" },
+  { value = "mol", label = "mol" },
+  { value = "pat", label = "pat" },
+  { value = "rainbow", label = "rainbow" },
+  { value = "tim_reynolds", label = "tim_reynolds" },
+  { value = "train_atkins", label = "train_atkins" },
+  { value = "train_dotrice", label = "train_dotrice" },
+  { value = "train_empire", label = "train_empire" },
+  { value = "train_kennard", label = "train_kennard" },
+  { value = "train_mouse", label = "train_mouse" },
+  { value = "william", label = "william" },
+  { value = "random", label = "random" },
+  { value = "custom_voice", label = "custom_voice" },
+  { value = "disabled", label = "disabled" },
+]
+description = "(Optional) Create new voice from averaging the latents for `voice_a`, `voice_b` and `voice_c`. Use `disabled` to disable voice mixing."
+
+[params.preset]
+label = "Preset"
+type = "select"
+default = "fast"
+options = [
+  { value = "ultra_fast", label = "ultra_fast" },
+  { value = "fast", label = "fast" },
+  { value = "standard", label = "standard" },
+  { value = "high_quality", label = "high_quality" },
+]
+description = "Which voice preset to use. See the documentation for more information."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+default = 0
+description = "Random seed which can be used to reproduce results."
+
+[params.cvvp_amount]
+label = "Cvvp Amount"
+type = "number"
+default = 0
+min = 0
+max = 1
+description = "How much the CVVP model should influence the output. Increasing this can in some cases reduce the likelyhood of multiple speakers. Defaults to 0 (disabled)"

@@ -1,0 +1,71 @@
+id = "kokoro-82m"
+label = "Kokoro 82M"
+category = "AUD"
+platform = "replicate"
+endpoint = "jaaari/kokoro-82m:f559560eb822dc509045f3921a1921234918b91739db4bf3daab2169b71c7a13"
+description = "Kokoro 82M: text to speech."
+
+[general]
+prompt_param = "text"
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "af_bella"
+options = [
+  { value = "af_alloy", label = "af_alloy" },
+  { value = "af_aoede", label = "af_aoede" },
+  { value = "af_bella", label = "af_bella" },
+  { value = "af_jessica", label = "af_jessica" },
+  { value = "af_kore", label = "af_kore" },
+  { value = "af_nicole", label = "af_nicole" },
+  { value = "af_nova", label = "af_nova" },
+  { value = "af_river", label = "af_river" },
+  { value = "af_sarah", label = "af_sarah" },
+  { value = "af_sky", label = "af_sky" },
+  { value = "am_adam", label = "am_adam" },
+  { value = "am_echo", label = "am_echo" },
+  { value = "am_eric", label = "am_eric" },
+  { value = "am_fenrir", label = "am_fenrir" },
+  { value = "am_liam", label = "am_liam" },
+  { value = "am_michael", label = "am_michael" },
+  { value = "am_onyx", label = "am_onyx" },
+  { value = "am_puck", label = "am_puck" },
+  { value = "bf_alice", label = "bf_alice" },
+  { value = "bf_emma", label = "bf_emma" },
+  { value = "bf_isabella", label = "bf_isabella" },
+  { value = "bf_lily", label = "bf_lily" },
+  { value = "bm_daniel", label = "bm_daniel" },
+  { value = "bm_fable", label = "bm_fable" },
+  { value = "bm_george", label = "bm_george" },
+  { value = "bm_lewis", label = "bm_lewis" },
+  { value = "ff_siwis", label = "ff_siwis" },
+  { value = "hf_alpha", label = "hf_alpha" },
+  { value = "hf_beta", label = "hf_beta" },
+  { value = "hm_omega", label = "hm_omega" },
+  { value = "hm_psi", label = "hm_psi" },
+  { value = "if_sara", label = "if_sara" },
+  { value = "im_nicola", label = "im_nicola" },
+  { value = "jf_alpha", label = "jf_alpha" },
+  { value = "jf_gongitsune", label = "jf_gongitsune" },
+  { value = "jf_nezumi", label = "jf_nezumi" },
+  { value = "jf_tebukuro", label = "jf_tebukuro" },
+  { value = "jm_kumo", label = "jm_kumo" },
+  { value = "zf_xiaobei", label = "zf_xiaobei" },
+  { value = "zf_xiaoni", label = "zf_xiaoni" },
+  { value = "zf_xiaoxiao", label = "zf_xiaoxiao" },
+  { value = "zf_xiaoyi", label = "zf_xiaoyi" },
+  { value = "zm_yunjian", label = "zm_yunjian" },
+  { value = "zm_yunxi", label = "zm_yunxi" },
+  { value = "zm_yunxia", label = "zm_yunxia" },
+  { value = "zm_yunyang", label = "zm_yunyang" },
+]
+description = "Voice to use for synthesis"
+
+[params.speed]
+label = "Speed"
+type = "number"
+default = 1
+min = 0.1
+max = 5
+description = "Speech speed multiplier (0.5 = half speed, 2.0 = double speed)"

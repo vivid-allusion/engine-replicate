@@ -1,0 +1,69 @@
+id = "realtime-tts-1.5-mini"
+label = "Inworld Realtime TTS 1.5 Mini"
+category = "AUD"
+platform = "replicate"
+endpoint = "inworld/realtime-tts-1.5-mini"
+description = "Inworld Realtime TTS 1.5 Mini: text to speech."
+
+[general]
+prompt_param = "text"
+
+[params.voice_id]
+label = "Voice Id"
+type = "text"
+default = "Ashley"
+description = "The voice to use. Use a preset voice name (e.g. 'Ashley', 'Dennis', 'Alex') or a custom cloned voice ID."
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0
+min = 0
+max = 2
+description = "Controls randomness when generating audio. Higher values produce more expressive results, lower values are more deterministic. Set to 0 to use the model default (1.1)."
+
+[params.audio_format]
+label = "Audio Format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+  { value = "ogg_opus", label = "ogg_opus" },
+  { value = "flac", label = "flac" },
+]
+description = "Output audio format."
+
+[params.sample_rate]
+label = "Sample Rate"
+type = "select"
+default = 48000
+options = [
+  { value = 8000, label = "8000" },
+  { value = 16000, label = "16000" },
+  { value = 22050, label = "22050" },
+  { value = 24000, label = "24000" },
+  { value = 32000, label = "32000" },
+  { value = 44100, label = "44100" },
+  { value = 48000, label = "48000" },
+]
+description = "Audio sample rate in Hz."
+
+[params.speaking_rate]
+label = "Speaking Rate"
+type = "number"
+default = 0
+min = 0
+max = 1.5
+description = "Speaking speed multiplier. Set to 0 for normal speed (1.0)."
+
+[params.text_normalization]
+label = "Text Normalization"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "on", label = "on" },
+  { value = "off", label = "off" },
+]
+description = "Controls whether numbers, dates, and abbreviations are expanded before synthesis. 'auto' lets the model decide, 'on' always normalizes, 'off' reads text as-is."

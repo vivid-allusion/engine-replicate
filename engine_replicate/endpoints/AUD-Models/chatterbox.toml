@@ -1,0 +1,39 @@
+id = "chatterbox"
+label = "Chatterbox"
+category = "AUD"
+platform = "replicate"
+endpoint = "resemble-ai/chatterbox"
+description = "Chatterbox: text to speech."
+
+[general]
+slots = ["audio_prompt"]
+
+[params.exaggeration]
+label = "Exaggeration"
+type = "number"
+default = 0.5
+min = 0.25
+max = 2
+description = "Exaggeration (Neutral = 0.5, extreme values can be unstable)"
+
+[params.cfg_weight]
+label = "Cfg Weight"
+type = "number"
+default = 0.5
+min = 0.2
+max = 1
+description = "CFG/Pace weight"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.8
+min = 0.05
+max = 5
+description = "Temperature"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+default = 0
+description = "Seed (0 for random)"

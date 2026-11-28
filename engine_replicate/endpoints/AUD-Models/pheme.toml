@@ -1,0 +1,36 @@
+id = "pheme"
+label = "Pheme"
+category = "AUD"
+platform = "replicate"
+endpoint = "lucataco/pheme:f307b9d2b9966608aec791d4a741dc3806f95d9eb92300fdcefeb9aecd4594cd"
+description = "Pheme: text to speech."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "male_voice"
+options = [
+  { value = "male_voice", label = "male_voice" },
+  { value = "POD0000004393_S0000029", label = "POD0000004393_S0000029" },
+  { value = "POD0000007005_S0000568", label = "POD0000007005_S0000568" },
+  { value = "POD0000009720_S0000244", label = "POD0000009720_S0000244" },
+  { value = "POD0000014360_S0000082", label = "POD0000014360_S0000082" },
+  { value = "POD0000015908_S0000037", label = "POD0000015908_S0000037" },
+]
+description = "Voice to use"
+
+[params.top_k]
+label = "Top K"
+type = "integer"
+default = 210
+min = 10
+max = 250
+description = "Top k"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.7
+min = 0.3
+max = 1.5
+description = "Temperature"

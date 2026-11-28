@@ -1,0 +1,64 @@
+id = "chatterbox-pro"
+label = "Chatterbox Pro"
+category = "AUD"
+platform = "replicate"
+endpoint = "resemble-ai/chatterbox-pro"
+description = "Chatterbox Pro: text to speech."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "Luna"
+options = [
+  { value = "Luna", label = "Luna" },
+  { value = "Ember", label = "Ember" },
+  { value = "Hem", label = "Hem" },
+  { value = "Aurora", label = "Aurora" },
+  { value = "Cliff", label = "Cliff" },
+  { value = "Josh", label = "Josh" },
+  { value = "William (Whispering)", label = "William (Whispering)" },
+  { value = "Orion", label = "Orion" },
+  { value = "Ken", label = "Ken" },
+]
+description = "Choose a predefined voice"
+
+[params.custom_voice]
+label = "Custom Voice"
+type = "text"
+optional = true
+description = "The uuid of the voice to use (this overrides the voice selection)"
+
+[params.exaggeration]
+label = "Exaggeration"
+type = "number"
+default = 0.5
+min = 0.1
+max = 1
+description = "Exaggeration (Neutral = 0.5, extreme values can be unstable)"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.8
+min = 0.1
+max = 5
+description = "Temperature"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "Random seed. Set for reproducible generation"
+
+[params.pitch]
+label = "Pitch"
+type = "select"
+default = "medium"
+options = [
+  { value = "x-low", label = "x-low" },
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "x-high", label = "x-high" },
+]
+description = "Pitch"

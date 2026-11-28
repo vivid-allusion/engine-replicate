@@ -1,0 +1,166 @@
+id = "bark"
+label = "Bark"
+category = "AUD"
+platform = "replicate"
+endpoint = "suno-ai/bark:b76242b40d67c76ab6742e987628a2a9ac019e11d56ab96c4e91ce03b79b2787"
+description = "Bark: text to speech."
+
+[general]
+slots = ["custom_history_prompt"]
+
+[params.history_prompt]
+label = "History Prompt"
+type = "select"
+optional = true
+options = [
+  { value = "announcer", label = "announcer" },
+  { value = "de_speaker_0", label = "de_speaker_0" },
+  { value = "de_speaker_1", label = "de_speaker_1" },
+  { value = "de_speaker_2", label = "de_speaker_2" },
+  { value = "de_speaker_3", label = "de_speaker_3" },
+  { value = "de_speaker_4", label = "de_speaker_4" },
+  { value = "de_speaker_5", label = "de_speaker_5" },
+  { value = "de_speaker_6", label = "de_speaker_6" },
+  { value = "de_speaker_7", label = "de_speaker_7" },
+  { value = "de_speaker_8", label = "de_speaker_8" },
+  { value = "de_speaker_9", label = "de_speaker_9" },
+  { value = "en_speaker_0", label = "en_speaker_0" },
+  { value = "en_speaker_1", label = "en_speaker_1" },
+  { value = "en_speaker_2", label = "en_speaker_2" },
+  { value = "en_speaker_3", label = "en_speaker_3" },
+  { value = "en_speaker_4", label = "en_speaker_4" },
+  { value = "en_speaker_5", label = "en_speaker_5" },
+  { value = "en_speaker_6", label = "en_speaker_6" },
+  { value = "en_speaker_7", label = "en_speaker_7" },
+  { value = "en_speaker_8", label = "en_speaker_8" },
+  { value = "en_speaker_9", label = "en_speaker_9" },
+  { value = "es_speaker_0", label = "es_speaker_0" },
+  { value = "es_speaker_1", label = "es_speaker_1" },
+  { value = "es_speaker_2", label = "es_speaker_2" },
+  { value = "es_speaker_3", label = "es_speaker_3" },
+  { value = "es_speaker_4", label = "es_speaker_4" },
+  { value = "es_speaker_5", label = "es_speaker_5" },
+  { value = "es_speaker_6", label = "es_speaker_6" },
+  { value = "es_speaker_7", label = "es_speaker_7" },
+  { value = "es_speaker_8", label = "es_speaker_8" },
+  { value = "es_speaker_9", label = "es_speaker_9" },
+  { value = "fr_speaker_0", label = "fr_speaker_0" },
+  { value = "fr_speaker_1", label = "fr_speaker_1" },
+  { value = "fr_speaker_2", label = "fr_speaker_2" },
+  { value = "fr_speaker_3", label = "fr_speaker_3" },
+  { value = "fr_speaker_4", label = "fr_speaker_4" },
+  { value = "fr_speaker_5", label = "fr_speaker_5" },
+  { value = "fr_speaker_6", label = "fr_speaker_6" },
+  { value = "fr_speaker_7", label = "fr_speaker_7" },
+  { value = "fr_speaker_8", label = "fr_speaker_8" },
+  { value = "fr_speaker_9", label = "fr_speaker_9" },
+  { value = "hi_speaker_0", label = "hi_speaker_0" },
+  { value = "hi_speaker_1", label = "hi_speaker_1" },
+  { value = "hi_speaker_2", label = "hi_speaker_2" },
+  { value = "hi_speaker_3", label = "hi_speaker_3" },
+  { value = "hi_speaker_4", label = "hi_speaker_4" },
+  { value = "hi_speaker_5", label = "hi_speaker_5" },
+  { value = "hi_speaker_6", label = "hi_speaker_6" },
+  { value = "hi_speaker_7", label = "hi_speaker_7" },
+  { value = "hi_speaker_8", label = "hi_speaker_8" },
+  { value = "hi_speaker_9", label = "hi_speaker_9" },
+  { value = "it_speaker_0", label = "it_speaker_0" },
+  { value = "it_speaker_1", label = "it_speaker_1" },
+  { value = "it_speaker_2", label = "it_speaker_2" },
+  { value = "it_speaker_3", label = "it_speaker_3" },
+  { value = "it_speaker_4", label = "it_speaker_4" },
+  { value = "it_speaker_5", label = "it_speaker_5" },
+  { value = "it_speaker_6", label = "it_speaker_6" },
+  { value = "it_speaker_7", label = "it_speaker_7" },
+  { value = "it_speaker_8", label = "it_speaker_8" },
+  { value = "it_speaker_9", label = "it_speaker_9" },
+  { value = "ja_speaker_0", label = "ja_speaker_0" },
+  { value = "ja_speaker_1", label = "ja_speaker_1" },
+  { value = "ja_speaker_2", label = "ja_speaker_2" },
+  { value = "ja_speaker_3", label = "ja_speaker_3" },
+  { value = "ja_speaker_4", label = "ja_speaker_4" },
+  { value = "ja_speaker_5", label = "ja_speaker_5" },
+  { value = "ja_speaker_6", label = "ja_speaker_6" },
+  { value = "ja_speaker_7", label = "ja_speaker_7" },
+  { value = "ja_speaker_8", label = "ja_speaker_8" },
+  { value = "ja_speaker_9", label = "ja_speaker_9" },
+  { value = "ko_speaker_0", label = "ko_speaker_0" },
+  { value = "ko_speaker_1", label = "ko_speaker_1" },
+  { value = "ko_speaker_2", label = "ko_speaker_2" },
+  { value = "ko_speaker_3", label = "ko_speaker_3" },
+  { value = "ko_speaker_4", label = "ko_speaker_4" },
+  { value = "ko_speaker_5", label = "ko_speaker_5" },
+  { value = "ko_speaker_6", label = "ko_speaker_6" },
+  { value = "ko_speaker_7", label = "ko_speaker_7" },
+  { value = "ko_speaker_8", label = "ko_speaker_8" },
+  { value = "ko_speaker_9", label = "ko_speaker_9" },
+  { value = "pl_speaker_0", label = "pl_speaker_0" },
+  { value = "pl_speaker_1", label = "pl_speaker_1" },
+  { value = "pl_speaker_2", label = "pl_speaker_2" },
+  { value = "pl_speaker_3", label = "pl_speaker_3" },
+  { value = "pl_speaker_4", label = "pl_speaker_4" },
+  { value = "pl_speaker_5", label = "pl_speaker_5" },
+  { value = "pl_speaker_6", label = "pl_speaker_6" },
+  { value = "pl_speaker_7", label = "pl_speaker_7" },
+  { value = "pl_speaker_8", label = "pl_speaker_8" },
+  { value = "pl_speaker_9", label = "pl_speaker_9" },
+  { value = "pt_speaker_0", label = "pt_speaker_0" },
+  { value = "pt_speaker_1", label = "pt_speaker_1" },
+  { value = "pt_speaker_2", label = "pt_speaker_2" },
+  { value = "pt_speaker_3", label = "pt_speaker_3" },
+  { value = "pt_speaker_4", label = "pt_speaker_4" },
+  { value = "pt_speaker_5", label = "pt_speaker_5" },
+  { value = "pt_speaker_6", label = "pt_speaker_6" },
+  { value = "pt_speaker_7", label = "pt_speaker_7" },
+  { value = "pt_speaker_8", label = "pt_speaker_8" },
+  { value = "pt_speaker_9", label = "pt_speaker_9" },
+  { value = "ru_speaker_0", label = "ru_speaker_0" },
+  { value = "ru_speaker_1", label = "ru_speaker_1" },
+  { value = "ru_speaker_2", label = "ru_speaker_2" },
+  { value = "ru_speaker_3", label = "ru_speaker_3" },
+  { value = "ru_speaker_4", label = "ru_speaker_4" },
+  { value = "ru_speaker_5", label = "ru_speaker_5" },
+  { value = "ru_speaker_6", label = "ru_speaker_6" },
+  { value = "ru_speaker_7", label = "ru_speaker_7" },
+  { value = "ru_speaker_8", label = "ru_speaker_8" },
+  { value = "ru_speaker_9", label = "ru_speaker_9" },
+  { value = "tr_speaker_0", label = "tr_speaker_0" },
+  { value = "tr_speaker_1", label = "tr_speaker_1" },
+  { value = "tr_speaker_2", label = "tr_speaker_2" },
+  { value = "tr_speaker_3", label = "tr_speaker_3" },
+  { value = "tr_speaker_4", label = "tr_speaker_4" },
+  { value = "tr_speaker_5", label = "tr_speaker_5" },
+  { value = "tr_speaker_6", label = "tr_speaker_6" },
+  { value = "tr_speaker_7", label = "tr_speaker_7" },
+  { value = "tr_speaker_8", label = "tr_speaker_8" },
+  { value = "tr_speaker_9", label = "tr_speaker_9" },
+  { value = "zh_speaker_0", label = "zh_speaker_0" },
+  { value = "zh_speaker_1", label = "zh_speaker_1" },
+  { value = "zh_speaker_2", label = "zh_speaker_2" },
+  { value = "zh_speaker_3", label = "zh_speaker_3" },
+  { value = "zh_speaker_4", label = "zh_speaker_4" },
+  { value = "zh_speaker_5", label = "zh_speaker_5" },
+  { value = "zh_speaker_6", label = "zh_speaker_6" },
+  { value = "zh_speaker_7", label = "zh_speaker_7" },
+  { value = "zh_speaker_8", label = "zh_speaker_8" },
+  { value = "zh_speaker_9", label = "zh_speaker_9" },
+]
+description = "history choice for audio cloning, choose from the list"
+
+[params.text_temp]
+label = "Text Temp"
+type = "number"
+default = 0.7
+description = "generation temperature (1.0 more diverse, 0.0 more conservative)"
+
+[params.waveform_temp]
+label = "Waveform Temp"
+type = "number"
+default = 0.7
+description = "generation temperature (1.0 more diverse, 0.0 more conservative)"
+
+[params.output_full]
+label = "Output Full"
+type = "boolean"
+default = false
+description = "return full generation as a .npz file to be used as a history prompt"

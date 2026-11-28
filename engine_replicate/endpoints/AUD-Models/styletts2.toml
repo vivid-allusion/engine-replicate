@@ -1,0 +1,54 @@
+id = "styletts2"
+label = "StyleTTS 2"
+category = "AUD"
+platform = "replicate"
+endpoint = "adirik/styletts2:989cb5ea6d2401314eb30685740cb9f6fd1c9001b8940659b406f952837ab5ac"
+description = "StyleTTS 2: text to speech."
+
+[general]
+prompt_param = "text"
+slots = ["reference"]
+
+[params.weights]
+label = "Weights"
+type = "text"
+optional = true
+description = "Replicate weights url for inference with model that is fine-tuned on new speakers. If provided, a reference speech must also be provided. If not provided, the default model will be used."
+
+[params.alpha]
+label = "Alpha"
+type = "number"
+default = 0.3
+min = 0
+max = 1
+description = "Only used for long text inputs or in case of reference speaker, determines the timbre of the speaker. Use lower values to sample style based on previous or reference speech instead of text."
+
+[params.beta]
+label = "Beta"
+type = "number"
+default = 0.7
+min = 0
+max = 1
+description = "Only used for long text inputs or in case of reference speaker, determines the prosody of the speaker. Use lower values to sample style based on previous or reference speech instead of text."
+
+[params.diffusion_steps]
+label = "Diffusion Steps"
+type = "integer"
+default = 10
+min = 0
+max = 50
+description = "Number of diffusion steps"
+
+[params.embedding_scale]
+label = "Embedding Scale"
+type = "number"
+default = 1
+min = 0
+max = 5
+description = "Embedding scale, use higher values for pronounced emotion"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+default = 0
+description = "Seed for reproducibility"

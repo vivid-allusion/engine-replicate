@@ -1,0 +1,168 @@
+id = "speech-02-hd"
+label = "MiniMax Speech 02 HD"
+category = "AUD"
+platform = "replicate"
+endpoint = "minimax/speech-02-hd"
+description = "MiniMax Speech 02 HD: text to speech."
+
+[general]
+prompt_param = "text"
+
+[params.voice_id]
+label = "Voice Id"
+type = "text"
+default = "English_Wiselady"
+description = "Voice to synthesize. Pick any MiniMax system voice (e.g. English_Wiselady, English_Deep-VoicedGentleman) or a voice_id returned by https://replicate.com/minimax/voice-cloning. See the full list of voices in the README."
+
+[params.speed]
+label = "Speed"
+type = "number"
+default = 1
+min = 0.5
+max = 2
+description = "Speech speed multiplier (0.5–2.0). Lower is slower, higher is faster."
+
+[params.volume]
+label = "Volume"
+type = "number"
+default = 1
+min = 0
+max = 10
+description = "Relative loudness. 1.0 is default MiniMax gain. Range 0–10."
+
+[params.pitch]
+label = "Pitch"
+type = "integer"
+default = 0
+min = -12
+max = 12
+description = "Semitone offset applied to the voice (−12 to +12)."
+
+[params.emotion]
+label = "Emotion"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "happy", label = "happy" },
+  { value = "sad", label = "sad" },
+  { value = "angry", label = "angry" },
+  { value = "fearful", label = "fearful" },
+  { value = "disgusted", label = "disgusted" },
+  { value = "surprised", label = "surprised" },
+  { value = "calm", label = "calm" },
+  { value = "fluent", label = "fluent" },
+  { value = "neutral", label = "neutral" },
+]
+description = "Desired delivery style. Use auto to let MiniMax choose, or pick a specific emotion."
+
+[params.english_normalization]
+label = "English Normalization"
+type = "boolean"
+default = false
+description = "Improve number/date reading for English text (adds a small amount of latency)."
+
+[params.sample_rate]
+label = "Sample Rate"
+type = "select"
+default = 32000
+options = [
+  { value = 8000, label = "8000" },
+  { value = 16000, label = "16000" },
+  { value = 22050, label = "22050" },
+  { value = 24000, label = "24000" },
+  { value = 32000, label = "32000" },
+  { value = 44100, label = "44100" },
+]
+description = "Audio sample rate in Hz."
+
+[params.bitrate]
+label = "Bitrate"
+type = "select"
+default = 128000
+options = [
+  { value = 32000, label = "32000" },
+  { value = 64000, label = "64000" },
+  { value = 128000, label = "128000" },
+  { value = 256000, label = "256000" },
+]
+description = "MP3 bitrate in bits per second. Only used when audio_format is mp3."
+
+[params.audio_format]
+label = "Audio Format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+  { value = "flac", label = "flac" },
+  { value = "pcm", label = "pcm" },
+]
+description = "File format for the generated audio. Choose mp3 for general use, wav/flac for lossless, or pcm for raw bytes."
+
+[params.channel]
+label = "Channel"
+type = "select"
+default = "mono"
+options = [
+  { value = "mono", label = "mono" },
+  { value = "stereo", label = "stereo" },
+]
+description = "mono for 1 channel (default), stereo for 2 channels."
+
+[params.subtitle_enable]
+label = "Subtitle Enable"
+type = "boolean"
+default = false
+description = "Return MiniMax subtitle metadata with sentence timestamps (non-streaming only)."
+
+[params.language_boost]
+label = "Language Boost"
+type = "select"
+default = "None"
+options = [
+  { value = "None", label = "None" },
+  { value = "Automatic", label = "Automatic" },
+  { value = "Chinese", label = "Chinese" },
+  { value = "Chinese,Yue", label = "Chinese,Yue" },
+  { value = "Cantonese", label = "Cantonese" },
+  { value = "English", label = "English" },
+  { value = "Arabic", label = "Arabic" },
+  { value = "Russian", label = "Russian" },
+  { value = "Spanish", label = "Spanish" },
+  { value = "French", label = "French" },
+  { value = "Portuguese", label = "Portuguese" },
+  { value = "German", label = "German" },
+  { value = "Turkish", label = "Turkish" },
+  { value = "Dutch", label = "Dutch" },
+  { value = "Ukrainian", label = "Ukrainian" },
+  { value = "Vietnamese", label = "Vietnamese" },
+  { value = "Indonesian", label = "Indonesian" },
+  { value = "Japanese", label = "Japanese" },
+  { value = "Italian", label = "Italian" },
+  { value = "Korean", label = "Korean" },
+  { value = "Thai", label = "Thai" },
+  { value = "Polish", label = "Polish" },
+  { value = "Romanian", label = "Romanian" },
+  { value = "Greek", label = "Greek" },
+  { value = "Czech", label = "Czech" },
+  { value = "Finnish", label = "Finnish" },
+  { value = "Hindi", label = "Hindi" },
+  { value = "Bulgarian", label = "Bulgarian" },
+  { value = "Danish", label = "Danish" },
+  { value = "Hebrew", label = "Hebrew" },
+  { value = "Malay", label = "Malay" },
+  { value = "Persian", label = "Persian" },
+  { value = "Slovak", label = "Slovak" },
+  { value = "Swedish", label = "Swedish" },
+  { value = "Croatian", label = "Croatian" },
+  { value = "Filipino", label = "Filipino" },
+  { value = "Hungarian", label = "Hungarian" },
+  { value = "Norwegian", label = "Norwegian" },
+  { value = "Slovenian", label = "Slovenian" },
+  { value = "Catalan", label = "Catalan" },
+  { value = "Nynorsk", label = "Nynorsk" },
+  { value = "Tamil", label = "Tamil" },
+  { value = "Afrikaans", label = "Afrikaans" },
+]
+description = "Optional language hint. Choose Automatic to let MiniMax detect the language, or pick a specific locale."

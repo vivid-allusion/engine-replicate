@@ -1,0 +1,42 @@
+id = "neon-tts"
+label = "Neon TTS"
+category = "AUD"
+platform = "replicate"
+endpoint = "awerks/neon-tts:139606fe1536f85a9f07d87982400b8140c9a9673733d47913af96738894128f"
+description = "Neon TTS: text to speech."
+
+[general]
+prompt_param = "text"
+
+[params.language]
+label = "Language"
+type = "select"
+default = "en"
+options = [
+  { value = "en", label = "en" },
+  { value = "es", label = "es" },
+  { value = "fr", label = "fr" },
+  { value = "de", label = "de" },
+  { value = "it", label = "it" },
+  { value = "pl", label = "pl" },
+  { value = "uk", label = "uk" },
+  { value = "nl", label = "nl" },
+  { value = "ro", label = "ro" },
+  { value = "hu", label = "hu" },
+  { value = "el", label = "el" },
+  { value = "cs", label = "cs" },
+  { value = "sv", label = "sv" },
+  { value = "pt", label = "pt" },
+  { value = "bg", label = "bg" },
+  { value = "hr", label = "hr" },
+  { value = "da", label = "da" },
+  { value = "sk", label = "sk" },
+  { value = "fi", label = "fi" },
+  { value = "lt", label = "lt" },
+  { value = "sl", label = "sl" },
+  { value = "lv", label = "lv" },
+  { value = "et", label = "et" },
+  { value = "ga", label = "ga" },
+  { value = "mt", label = "mt" },
+]
+description = "Language of the text"

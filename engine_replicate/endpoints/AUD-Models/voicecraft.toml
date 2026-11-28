@@ -1,0 +1,108 @@
+id = "voicecraft"
+label = "VoiceCraft"
+category = "AUD"
+platform = "replicate"
+endpoint = "cjwbw/voicecraft:db97f6312d4c4d20e500e47fd95d8f14b00d8d28e046834faffb7999d83b6b30"
+description = "VoiceCraft: text to speech."
+
+[general]
+prompt_param = "target_transcript"
+image_url_param = "orig_audio"
+
+[params.task]
+label = "Task"
+type = "select"
+default = "zero-shot text-to-speech"
+options = [
+  { value = "speech_editing-substitution", label = "speech_editing-substitution" },
+  { value = "speech_editing-insertion", label = "speech_editing-insertion" },
+  { value = "speech_editing-deletion", label = "speech_editing-deletion" },
+  { value = "zero-shot text-to-speech", label = "zero-shot text-to-speech" },
+]
+description = "Choose a task"
+
+[params.voicecraft_model]
+label = "Voicecraft Model"
+type = "select"
+default = "giga330M_TTSEnhanced.pth"
+options = [
+  { value = "giga830M.pth", label = "giga830M.pth" },
+  { value = "giga330M.pth", label = "giga330M.pth" },
+  { value = "giga330M_TTSEnhanced.pth", label = "giga330M_TTSEnhanced.pth" },
+]
+description = "Choose a model"
+
+[params.orig_transcript]
+label = "Orig Transcript"
+type = "text"
+default = ""
+description = "Optionally provide the transcript of the input audio. Leave it blank to use the WhisperX model below to generate the transcript. Inaccurate transcription may lead to error TTS or speech editing"
+
+[params.whisperx_model]
+label = "Whisperx Model"
+type = "select"
+default = "base.en"
+options = [
+  { value = "base.en", label = "base.en" },
+  { value = "small.en", label = "small.en" },
+  { value = "medium.en", label = "medium.en" },
+]
+description = "If orig_transcript is not provided above, choose a WhisperX model for generating the transcript. Inaccurate transcription may lead to error TTS or speech editing. You can modify the generated transcript and provide it directly to orig_transcript above"
+
+[params.cut_off_sec]
+label = "Cut Off Sec"
+type = "number"
+default = 3.01
+description = "Only used for for zero-shot text-to-speech task. The first seconds of the original audio that are used for zero-shot text-to-speech. 3 sec of reference is generally enough for high quality voice cloning, but longer is generally better, try e.g. 3~6 sec"
+
+[params.kvcache]
+label = "Kvcache"
+type = "select"
+default = 1
+options = [
+  { value = 0, label = "0" },
+  { value = 1, label = "1" },
+]
+description = "Set to 0 to use less VRAM, but with slower inference"
+
+[params.left_margin]
+label = "Left Margin"
+type = "number"
+default = 0.08
+description = "Margin to the left of the editing segment"
+
+[params.right_margin]
+label = "Right Margin"
+type = "number"
+default = 0.08
+description = "Margin to the right of the editing segment"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 1
+description = "Adjusts randomness of outputs, greater than 1 is random and 0 is deterministic. Do not recommend to change"
+
+[params.top_p]
+label = "Top P"
+type = "number"
+default = 0.9
+description = "Default value for TTS is 0.9, and 0.8 for speech editing"
+
+[params.stop_repetition]
+label = "Stop Repetition"
+type = "integer"
+default = 3
+description = "Default value for TTS is 3, and -1 for speech editing. -1 means do not adjust prob of silence tokens. if there are long silence or unnaturally stretched words, increase sample_batch_size to 2, 3 or even 4"
+
+[params.sample_batch_size]
+label = "Sample Batch Size"
+type = "integer"
+default = 4
+description = "Default value for TTS is 4, and 1 for speech editing. The higher the number, the faster the output will be. Under the hood, the model will generate this many samples and choose the shortest one"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "Random seed. Leave blank to randomize the seed"

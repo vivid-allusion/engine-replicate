@@ -24,6 +24,11 @@ _EMBEDDED_TIMESTAMP_RE = re.compile(r"(?<![0-9])[0-9]{6}_[0-9]{6}(?![0-9])")
 # array — providers 422 on a string. Single-image slots (…_image) never match.
 _URL_LIST_SLOT_SUFFIXES = ("_urls", "_images", "_videos", "_audios")
 
+_AUDIO_EXTENSIONS = (".wav", ".mp3", ".flac", ".ogg", ".opus", ".m4a", ".aac", ".pcm")
+# Speech models that answer with named fields: the sound, and the words beside it.
+_SOUND_FIELDS = ("audio_output", "generated_audio", "audio_out")
+_TRANSCRIPT_FIELDS = ("text_output", "whisper_transcript_orig_audio")
+
 _MASKED = "***MASKED***"
 _KEY_LIKE_RE = re.compile(r"\br8_[A-Za-z0-9]{4,}\b")
 _SECRET_FIELD_RE = re.compile(
@@ -436,7 +441,7 @@ class Engine(InputBuilder, RetryPolicy):
         )
         if output_format and all(c.isalnum() for c in output_format):
             return f".{output_format}"
-        return ".mp4" if media_type == "video" else ".png"
+        return {"video": ".mp4", "audio": ".wav"}.get(media_type, ".png")
 
     def _now_string(self) -> str:
         return datetime.now().strftime("%y%m%d_%H%M%S")
@@ -455,6 +460,10 @@ class Engine(InputBuilder, RetryPolicy):
     ) -> list[Path]:
         if raw_output is None:
             return []
+        if isinstance(raw_output, dict) and any(
+            k in raw_output for k in (*_SOUND_FIELDS, *_TRANSCRIPT_FIELDS)
+        ):
+            raw_output = [raw_output[k] for k in _SOUND_FIELDS if raw_output.get(k)]
         if isinstance(raw_output, dict):
             # Named fields: keep the pictures, never the .npz data file
             raw_output = [
@@ -550,8 +559,16 @@ class Engine(InputBuilder, RetryPolicy):
                 return ext
         if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
             return ".webp"
+        if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+            return ".wav"
+        if data.startswith((b"ID3", b"\xff\xfb", b"\xff\xf3", b"\xff\xf2")):
+            return ".mp3"
+        if data.startswith(b"fLaC"):
+            return ".flac"
+        if data.startswith(b"OggS"):
+            return ".ogg"
         if data[4:8] == b"ftyp":
-            return ".mp4"
+            return ".m4a" if data[8:11] == b"M4A" else ".mp4"
         output_format = (
             str(self._profile.get("parameters", {}).get("output_format", "") or "")
             .strip()
@@ -560,15 +577,18 @@ class Engine(InputBuilder, RetryPolicy):
         )
         if output_format and all(c.isalnum() for c in output_format):
             return f".{output_format}"
-        return ".mp4" if media_type == "video" else ".png"
+        return {"video": ".mp4", "audio": ".wav"}.get(media_type, ".png")
 
     def _infer_extension(self, url: str, media_type: str) -> str:
         if media_type == "video":
             return ".mp4"
+        suffix = Path(urlparse(url).path).suffix.lower()
+        if suffix in _AUDIO_EXTENSIONS:
+            return suffix
         for video_ext in (".mp4", ".mov", ".webm"):
             if video_ext in url.lower():
                 return video_ext
-        return ".png"
+        return ".wav" if media_type == "audio" else ".png"
 
     def _emit(
         self,

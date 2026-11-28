@@ -1,0 +1,27 @@
+id = "csm-1b"
+label = "CSM 1B"
+category = "AUD"
+platform = "replicate"
+endpoint = "lucataco/csm-1b:3e59b10a9894c54ae5f2fc0347e3a2f5c82f0574407e53a7d9f76ec7c502ad03"
+description = "CSM 1B: text to speech."
+
+[general]
+prompt_param = "text"
+
+[params.speaker]
+label = "Speaker"
+type = "select"
+default = 0
+options = [
+  { value = 0, label = "0" },
+  { value = 1, label = "1" },
+]
+description = "Speaker ID (0 or 1)"
+
+[params.max_audio_length_ms]
+label = "Max Audio Length Ms"
+type = "integer"
+default = 10000
+min = 1000
+max = 30000
+description = "Maximum audio length in milliseconds"

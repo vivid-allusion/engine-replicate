@@ -1,0 +1,90 @@
+id = "elevenlabs-v3"
+label = "ElevenLabs v3"
+category = "AUD"
+platform = "replicate"
+endpoint = "elevenlabs/v3"
+description = "ElevenLabs v3: text to speech."
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "Rachel"
+options = [
+  { value = "Rachel", label = "Rachel" },
+  { value = "Drew", label = "Drew" },
+  { value = "Clyde", label = "Clyde" },
+  { value = "Paul", label = "Paul" },
+  { value = "Aria", label = "Aria" },
+  { value = "Domi", label = "Domi" },
+  { value = "Dave", label = "Dave" },
+  { value = "Roger", label = "Roger" },
+  { value = "Fin", label = "Fin" },
+  { value = "Sarah", label = "Sarah" },
+  { value = "James", label = "James" },
+  { value = "Jane", label = "Jane" },
+  { value = "Juniper", label = "Juniper" },
+  { value = "Arabella", label = "Arabella" },
+  { value = "Hope", label = "Hope" },
+  { value = "Bradford", label = "Bradford" },
+  { value = "Reginald", label = "Reginald" },
+  { value = "Gaming", label = "Gaming" },
+  { value = "Austin", label = "Austin" },
+  { value = "Kuon", label = "Kuon" },
+  { value = "Blondie", label = "Blondie" },
+  { value = "Priyanka", label = "Priyanka" },
+  { value = "Alexandra", label = "Alexandra" },
+  { value = "Monika", label = "Monika" },
+  { value = "Mark", label = "Mark" },
+  { value = "Grimblewood", label = "Grimblewood" },
+]
+description = "Voice choice for speech generation"
+
+[params.stability]
+label = "Stability"
+type = "number"
+default = 0.5
+min = 0
+max = 1
+description = "Stability setting for voice generation (0.0 to 1.0)"
+
+[params.similarity_boost]
+label = "Similarity Boost"
+type = "number"
+default = 0.75
+min = 0
+max = 1
+description = "Similarity boost setting (0.0 to 1.0)"
+
+[params.style]
+label = "Style"
+type = "number"
+default = 0
+min = 0
+max = 1
+description = "Style exaggeration (0.0 to 1.0)"
+
+[params.speed]
+label = "Speed"
+type = "number"
+default = 1
+min = 0.7
+max = 1.2
+description = "Speed of speech (0.25 to 4.0)"
+
+[params.previous_text]
+label = "Previous Text"
+type = "text"
+default = ""
+description = "Previous text for context"
+
+[params.next_text]
+label = "Next Text"
+type = "text"
+default = ""
+description = "Next text for context"
+
+[params.language_code]
+label = "Language Code"
+type = "text"
+default = "en"
+description = "Language code (e.g., 'en', 'es', 'fr')"

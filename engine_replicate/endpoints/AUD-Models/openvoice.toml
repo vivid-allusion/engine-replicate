@@ -1,0 +1,31 @@
+id = "openvoice"
+label = "OpenVoice"
+category = "AUD"
+platform = "replicate"
+endpoint = "chenxwh/openvoice:d548923c9d7fc9330a3b7c7f9e2f91b2ee90c83311a351dfcd32af353799223d"
+description = "OpenVoice: text to speech."
+
+[general]
+prompt_param = "text"
+image_url_param = "audio"
+
+[params.language]
+label = "Language"
+type = "select"
+default = "EN_NEWEST"
+options = [
+  { value = "EN_NEWEST", label = "EN_NEWEST" },
+  { value = "EN", label = "EN" },
+  { value = "ES", label = "ES" },
+  { value = "FR", label = "FR" },
+  { value = "ZH", label = "ZH" },
+  { value = "JP", label = "JP" },
+  { value = "KR", label = "KR" },
+]
+description = "The language of the audio to be generated"
+
+[params.speed]
+label = "Speed"
+type = "number"
+default = 1
+description = "Set speed scale of the output audio"

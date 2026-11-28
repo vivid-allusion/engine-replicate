@@ -1,0 +1,27 @@
+id = "spanish-f5-tts"
+label = "Spanish F5-TTS"
+category = "AUD"
+platform = "replicate"
+endpoint = "fermatresearch/spanish-f5-tts:f26405b801a0b0945679fb3adf9bbca7ab8559c7fd9cf7cd2a68067c3aab83f7"
+description = "Spanish F5-TTS: text to speech."
+
+[general]
+prompt_param = "gen_text"
+image_url_param = "ref_audio"
+
+[params.ref_text]
+label = "Ref Text"
+type = "text"
+description = "Reference Text"
+
+[params.remove_silence]
+label = "Remove Silence"
+type = "boolean"
+default = true
+description = "Automatically remove silences?"
+
+[params.custom_split_words]
+label = "Custom Split Words"
+type = "text"
+default = ""
+description = "Custom split words, comma separated"

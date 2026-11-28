@@ -1,0 +1,102 @@
+id = "gemini-3.8-flash-lite-tts"
+label = "Gemini 3.8 Flash Lite TTS"
+category = "AUD"
+platform = "replicate"
+endpoint = "google/gemini-3.8-flash-lite-tts"
+description = "Gemini 3.8 Flash Lite TTS: text to speech."
+
+[general]
+prompt_param = "text"
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "Kore"
+options = [
+  { value = "Achernar", label = "Achernar" },
+  { value = "Achird", label = "Achird" },
+  { value = "Algenib", label = "Algenib" },
+  { value = "Algieba", label = "Algieba" },
+  { value = "Alnilam", label = "Alnilam" },
+  { value = "Aoede", label = "Aoede" },
+  { value = "Autonoe", label = "Autonoe" },
+  { value = "Callirrhoe", label = "Callirrhoe" },
+  { value = "Charon", label = "Charon" },
+  { value = "Despina", label = "Despina" },
+  { value = "Enceladus", label = "Enceladus" },
+  { value = "Erinome", label = "Erinome" },
+  { value = "Fenrir", label = "Fenrir" },
+  { value = "Gacrux", label = "Gacrux" },
+  { value = "Iapetus", label = "Iapetus" },
+  { value = "Kore", label = "Kore" },
+  { value = "Laomedeia", label = "Laomedeia" },
+  { value = "Leda", label = "Leda" },
+  { value = "Orus", label = "Orus" },
+  { value = "Pulcherrima", label = "Pulcherrima" },
+  { value = "Puck", label = "Puck" },
+  { value = "Rasalgethi", label = "Rasalgethi" },
+  { value = "Sadachbia", label = "Sadachbia" },
+  { value = "Sadaltager", label = "Sadaltager" },
+  { value = "Schedar", label = "Schedar" },
+  { value = "Sulafat", label = "Sulafat" },
+  { value = "Umbriel", label = "Umbriel" },
+  { value = "Vindemiatrix", label = "Vindemiatrix" },
+  { value = "Zephyr", label = "Zephyr" },
+  { value = "Zubenelgenubi", label = "Zubenelgenubi" },
+]
+description = "Voice for the narrator, or for the first speaker in two-speaker mode."
+
+[params.second_voice]
+label = "Second Voice"
+type = "select"
+default = "none"
+options = [
+  { value = "none", label = "none" },
+  { value = "Achernar", label = "Achernar" },
+  { value = "Achird", label = "Achird" },
+  { value = "Algenib", label = "Algenib" },
+  { value = "Algieba", label = "Algieba" },
+  { value = "Alnilam", label = "Alnilam" },
+  { value = "Aoede", label = "Aoede" },
+  { value = "Autonoe", label = "Autonoe" },
+  { value = "Callirrhoe", label = "Callirrhoe" },
+  { value = "Charon", label = "Charon" },
+  { value = "Despina", label = "Despina" },
+  { value = "Enceladus", label = "Enceladus" },
+  { value = "Erinome", label = "Erinome" },
+  { value = "Fenrir", label = "Fenrir" },
+  { value = "Gacrux", label = "Gacrux" },
+  { value = "Iapetus", label = "Iapetus" },
+  { value = "Kore", label = "Kore" },
+  { value = "Laomedeia", label = "Laomedeia" },
+  { value = "Leda", label = "Leda" },
+  { value = "Orus", label = "Orus" },
+  { value = "Pulcherrima", label = "Pulcherrima" },
+  { value = "Puck", label = "Puck" },
+  { value = "Rasalgethi", label = "Rasalgethi" },
+  { value = "Sadachbia", label = "Sadachbia" },
+  { value = "Sadaltager", label = "Sadaltager" },
+  { value = "Schedar", label = "Schedar" },
+  { value = "Sulafat", label = "Sulafat" },
+  { value = "Umbriel", label = "Umbriel" },
+  { value = "Vindemiatrix", label = "Vindemiatrix" },
+  { value = "Zephyr", label = "Zephyr" },
+  { value = "Zubenelgenubi", label = "Zubenelgenubi" },
+]
+description = "Voice for the second speaker. Set this to turn on two-speaker mode, where each line of text must look like \"Name: what they say\" with exactly two different names."
+
+[params.style]
+label = "Style"
+type = "text"
+default = ""
+description = "Optional delivery direction for every line, such as \"warm and enthusiastic\", \"whispered urgently\" or \"speaking slowly\". Leave empty for natural delivery, which usually works best. In two-speaker mode, a \"Name (style):\" prefix overrides this for that line."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "wav"
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+]
+description = "Audio file format."

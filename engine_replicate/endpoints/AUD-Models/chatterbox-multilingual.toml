@@ -1,0 +1,71 @@
+id = "chatterbox-multilingual"
+label = "Chatterbox Multilingual"
+category = "AUD"
+platform = "replicate"
+endpoint = "resemble-ai/chatterbox-multilingual:9cfba4c265e685f840612be835424f8c33bdee685d7466ece7684b0d9d4c0b1c"
+description = "Chatterbox Multilingual: text to speech."
+
+[general]
+prompt_param = "text"
+slots = ["reference_audio"]
+
+[params.language]
+label = "Language"
+type = "select"
+default = "en"
+options = [
+  { value = "ar", label = "ar" },
+  { value = "da", label = "da" },
+  { value = "de", label = "de" },
+  { value = "el", label = "el" },
+  { value = "en", label = "en" },
+  { value = "es", label = "es" },
+  { value = "fi", label = "fi" },
+  { value = "fr", label = "fr" },
+  { value = "he", label = "he" },
+  { value = "hi", label = "hi" },
+  { value = "it", label = "it" },
+  { value = "ja", label = "ja" },
+  { value = "ko", label = "ko" },
+  { value = "ms", label = "ms" },
+  { value = "nl", label = "nl" },
+  { value = "no", label = "no" },
+  { value = "pl", label = "pl" },
+  { value = "pt", label = "pt" },
+  { value = "ru", label = "ru" },
+  { value = "sv", label = "sv" },
+  { value = "sw", label = "sw" },
+  { value = "tr", label = "tr" },
+  { value = "zh", label = "zh" },
+]
+description = "Language for synthesis"
+
+[params.exaggeration]
+label = "Exaggeration"
+type = "number"
+default = 0.5
+min = 0.25
+max = 2
+description = "Controls speech expressiveness (0.25-2.0, neutral=0.5, extreme values may be unstable)"
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 0.8
+min = 0.05
+max = 5
+description = "Controls randomness in generation (0.05-5.0, higher=more varied)"
+
+[params.cfg_weight]
+label = "Cfg Weight"
+type = "number"
+default = 0.5
+min = 0.2
+max = 1
+description = "CFG/Pace weight controlling generation guidance (0.2-1.0). Use 0.5 for balanced results, 0 for language transfer"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+default = 0
+description = "Random seed for reproducible results (0 for random generation)"

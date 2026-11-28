@@ -26,7 +26,7 @@ class InputBuilder:
         replicate_input.pop("prompt_suffix", None)
 
         if self._takes_prompt():
-            replicate_input["prompt"] = prompt
+            replicate_input[self._words_key()] = prompt
         ref_key = self._reference_key()
         if item.reference_urls:
             replicate_input[ref_key] = self._coerce_media_value(ref_key, item.reference_urls)
@@ -41,9 +41,13 @@ class InputBuilder:
 
         return replicate_input
 
+    def _words_key(self) -> str:
+        """The input the Markdown's words go in; speech models often name it otherwise."""
+        return str(self._profile.get("prompt_param") or "prompt")
+
     def _takes_prompt(self) -> bool:
         props = self._input_props()
-        return not props or "prompt" in props
+        return not props or self._words_key() in props
 
     def _may_skip_prompt(self, item) -> bool:
         """A picture with no words is a whole request for a model that has no prompt field."""

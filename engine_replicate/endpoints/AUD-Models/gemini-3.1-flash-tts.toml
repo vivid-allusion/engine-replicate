@@ -1,0 +1,148 @@
+id = "gemini-3.1-flash-tts"
+label = "Gemini 3.1 Flash TTS"
+category = "AUD"
+platform = "replicate"
+endpoint = "google/gemini-3.1-flash-tts"
+description = "Gemini 3.1 Flash TTS: text to speech."
+
+[general]
+prompt_param = "text"
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "Kore"
+options = [
+  { value = "Achernar", label = "Achernar" },
+  { value = "Achird", label = "Achird" },
+  { value = "Algenib", label = "Algenib" },
+  { value = "Algieba", label = "Algieba" },
+  { value = "Alnilam", label = "Alnilam" },
+  { value = "Aoede", label = "Aoede" },
+  { value = "Autonoe", label = "Autonoe" },
+  { value = "Callirrhoe", label = "Callirrhoe" },
+  { value = "Charon", label = "Charon" },
+  { value = "Despina", label = "Despina" },
+  { value = "Enceladus", label = "Enceladus" },
+  { value = "Erinome", label = "Erinome" },
+  { value = "Fenrir", label = "Fenrir" },
+  { value = "Gacrux", label = "Gacrux" },
+  { value = "Iapetus", label = "Iapetus" },
+  { value = "Kore", label = "Kore" },
+  { value = "Laomedeia", label = "Laomedeia" },
+  { value = "Leda", label = "Leda" },
+  { value = "Orus", label = "Orus" },
+  { value = "Pulcherrima", label = "Pulcherrima" },
+  { value = "Puck", label = "Puck" },
+  { value = "Rasalgethi", label = "Rasalgethi" },
+  { value = "Sadachbia", label = "Sadachbia" },
+  { value = "Sadaltager", label = "Sadaltager" },
+  { value = "Schedar", label = "Schedar" },
+  { value = "Sulafat", label = "Sulafat" },
+  { value = "Umbriel", label = "Umbriel" },
+  { value = "Vindemiatrix", label = "Vindemiatrix" },
+  { value = "Zephyr", label = "Zephyr" },
+  { value = "Zubenelgenubi", label = "Zubenelgenubi" },
+]
+description = "Voice to use for speech generation"
+
+[params.prompt]
+label = "Prompt"
+type = "text"
+default = "Say the following."
+description = "Style instructions to control how the text is spoken. \" \"Use natural language to describe the desired tone, pace, accent, \" 'and emotion. For example: \"Say this in a calm, professional tone\" ' 'or \"Speak with excitement and energy\". Maximum 4,000 bytes."
+
+[params.language_code]
+label = "Language Code"
+type = "select"
+default = "en-US"
+options = [
+  { value = "af-ZA", label = "af-ZA" },
+  { value = "am-ET", label = "am-ET" },
+  { value = "ar-001", label = "ar-001" },
+  { value = "ar-EG", label = "ar-EG" },
+  { value = "az-AZ", label = "az-AZ" },
+  { value = "be-BY", label = "be-BY" },
+  { value = "bg-BG", label = "bg-BG" },
+  { value = "bn-BD", label = "bn-BD" },
+  { value = "ca-ES", label = "ca-ES" },
+  { value = "ceb-PH", label = "ceb-PH" },
+  { value = "cmn-CN", label = "cmn-CN" },
+  { value = "cmn-tw", label = "cmn-tw" },
+  { value = "cs-CZ", label = "cs-CZ" },
+  { value = "da-DK", label = "da-DK" },
+  { value = "de-DE", label = "de-DE" },
+  { value = "el-GR", label = "el-GR" },
+  { value = "en-AU", label = "en-AU" },
+  { value = "en-GB", label = "en-GB" },
+  { value = "en-IN", label = "en-IN" },
+  { value = "en-US", label = "en-US" },
+  { value = "es-419", label = "es-419" },
+  { value = "es-ES", label = "es-ES" },
+  { value = "es-MX", label = "es-MX" },
+  { value = "et-EE", label = "et-EE" },
+  { value = "eu-ES", label = "eu-ES" },
+  { value = "fa-IR", label = "fa-IR" },
+  { value = "fi-FI", label = "fi-FI" },
+  { value = "fil-PH", label = "fil-PH" },
+  { value = "fr-CA", label = "fr-CA" },
+  { value = "fr-FR", label = "fr-FR" },
+  { value = "gl-ES", label = "gl-ES" },
+  { value = "gu-IN", label = "gu-IN" },
+  { value = "he-IL", label = "he-IL" },
+  { value = "hi-IN", label = "hi-IN" },
+  { value = "hr-HR", label = "hr-HR" },
+  { value = "ht-HT", label = "ht-HT" },
+  { value = "hu-HU", label = "hu-HU" },
+  { value = "hy-AM", label = "hy-AM" },
+  { value = "id-ID", label = "id-ID" },
+  { value = "is-IS", label = "is-IS" },
+  { value = "it-IT", label = "it-IT" },
+  { value = "ja-JP", label = "ja-JP" },
+  { value = "jv-JV", label = "jv-JV" },
+  { value = "ka-GE", label = "ka-GE" },
+  { value = "kn-IN", label = "kn-IN" },
+  { value = "ko-KR", label = "ko-KR" },
+  { value = "kok-IN", label = "kok-IN" },
+  { value = "la-VA", label = "la-VA" },
+  { value = "lb-LU", label = "lb-LU" },
+  { value = "lo-LA", label = "lo-LA" },
+  { value = "lt-LT", label = "lt-LT" },
+  { value = "lv-LV", label = "lv-LV" },
+  { value = "mai-IN", label = "mai-IN" },
+  { value = "mg-MG", label = "mg-MG" },
+  { value = "mk-MK", label = "mk-MK" },
+  { value = "ml-IN", label = "ml-IN" },
+  { value = "mn-MN", label = "mn-MN" },
+  { value = "mr-IN", label = "mr-IN" },
+  { value = "ms-MY", label = "ms-MY" },
+  { value = "my-MM", label = "my-MM" },
+  { value = "nb-NO", label = "nb-NO" },
+  { value = "ne-NP", label = "ne-NP" },
+  { value = "nl-NL", label = "nl-NL" },
+  { value = "nn-NO", label = "nn-NO" },
+  { value = "or-IN", label = "or-IN" },
+  { value = "pa-IN", label = "pa-IN" },
+  { value = "pl-PL", label = "pl-PL" },
+  { value = "ps-AF", label = "ps-AF" },
+  { value = "pt-BR", label = "pt-BR" },
+  { value = "pt-PT", label = "pt-PT" },
+  { value = "ro-RO", label = "ro-RO" },
+  { value = "ru-RU", label = "ru-RU" },
+  { value = "sd-IN", label = "sd-IN" },
+  { value = "si-LK", label = "si-LK" },
+  { value = "sk-SK", label = "sk-SK" },
+  { value = "sl-SI", label = "sl-SI" },
+  { value = "sq-AL", label = "sq-AL" },
+  { value = "sr-RS", label = "sr-RS" },
+  { value = "sv-SE", label = "sv-SE" },
+  { value = "sw-KE", label = "sw-KE" },
+  { value = "ta-IN", label = "ta-IN" },
+  { value = "te-IN", label = "te-IN" },
+  { value = "th-TH", label = "th-TH" },
+  { value = "tr-TR", label = "tr-TR" },
+  { value = "uk-UA", label = "uk-UA" },
+  { value = "ur-PK", label = "ur-PK" },
+  { value = "vi-VN", label = "vi-VN" },
+]
+description = "Language for the speech output"

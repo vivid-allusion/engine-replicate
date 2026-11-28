@@ -1,0 +1,40 @@
+id = "xtts-v2"
+label = "XTTS v2"
+category = "AUD"
+platform = "replicate"
+endpoint = "lucataco/xtts-v2:684bc3855b37866c0c65add2ff39c78f3dea3f4ff103a436465326e0f438d55e"
+description = "XTTS v2: text to speech."
+
+[general]
+prompt_param = "text"
+image_url_param = "speaker"
+
+[params.language]
+label = "Language"
+type = "select"
+default = "en"
+options = [
+  { value = "en", label = "en" },
+  { value = "es", label = "es" },
+  { value = "fr", label = "fr" },
+  { value = "de", label = "de" },
+  { value = "it", label = "it" },
+  { value = "pt", label = "pt" },
+  { value = "pl", label = "pl" },
+  { value = "tr", label = "tr" },
+  { value = "ru", label = "ru" },
+  { value = "nl", label = "nl" },
+  { value = "cs", label = "cs" },
+  { value = "ar", label = "ar" },
+  { value = "zh", label = "zh" },
+  { value = "hu", label = "hu" },
+  { value = "ko", label = "ko" },
+  { value = "hi", label = "hi" },
+]
+description = "Output language for the synthesised speech"
+
+[params.cleanup_voice]
+label = "Cleanup Voice"
+type = "boolean"
+default = false
+description = "Whether to apply denoising to the speaker audio (microphone recordings)"

@@ -12,7 +12,8 @@ Run:
 Exit code 1 when any endpoint TOML drifts from its live schema.
 
 Coverage rules (per endpoint):
-- Every server-side Input property except ``prompt`` must be declared as
+- Every server-side Input property except the words field (``prompt``, or
+  ``[general] prompt_param``) must be declared as
   the ``image_url_param``, a ``[general] slots`` entry (media/uri inputs),
   or a ``[params.*]`` entry.
 - Every declared slot must exist server-side as a uri-typed (string or
@@ -35,6 +36,8 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 ENDPOINTS_DIR = REPO_ROOT / "engine_replicate" / "endpoints"
+# Defaults chosen on purpose: the server's is speech translation, ours is text to speech.
+DEFAULT_OVERRIDES = {("seamless-communication", "task_name"): "T2ST (Text to Speech translation)"}
 
 
 def resolve_refs(node: Any, root: dict, seen: set[str] | None = None) -> Any:
@@ -177,8 +180,9 @@ def check_toml(toml_path: Path, props: dict, required: list[str]) -> list[str]:
     slots = list(general.get("slots") or [])
     params = data.get("params", {})
 
+    words = general.get("prompt_param", "prompt")
     for key, spec in props.items():
-        if key == "prompt" or key == primary or key in slots or key in params:
+        if key == words or key == primary or key in slots or key in params:
             continue
         errors.append(f"server param '{key}' not declared (not primary/slot/param)")
 
@@ -198,7 +202,11 @@ def check_toml(toml_path: Path, props: dict, required: list[str]) -> list[str]:
         if key not in props:
             errors.append(f"param '{key}' does not exist server-side")
             continue
-        check_param(key, toml_param, props[key], errors)
+        spec = props[key]
+        override = DEFAULT_OVERRIDES.get((data.get("id"), key))
+        if override:
+            spec = {**spec, "default": override}
+        check_param(key, toml_param, spec, errors)
         if key in required and toml_param.get("optional"):
             errors.append(f"param '{key}' is required server-side but marked optional")
 

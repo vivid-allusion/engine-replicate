@@ -1,0 +1,12 @@
+id = "parler-tts"
+label = "Parler-TTS"
+category = "AUD"
+platform = "replicate"
+endpoint = "cjwbw/parler-tts:bf38249a8cc143b97b5108570d1c81b8321881dd91fe7837877e7dfa3a0fad27"
+description = "Parler-TTS: text to speech."
+
+[params.description]
+label = "Description"
+type = "text"
+default = "A female speaker with a slightly low-pitched voice delivers her words quite expressively, in a very confined sounding environment with clear audio quality. She speaks very fast."
+description = "Provide description of the output audio"
