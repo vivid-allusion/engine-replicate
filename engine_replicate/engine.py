@@ -402,7 +402,11 @@ class Engine(InputBuilder, RetryPolicy):
         """Refuse a prompt over the endpoint file's `prompt_max_chars`, before any call."""
         endpoint = self._profile.get("endpoint")
         for path in (Path(__file__).parent / "endpoints").glob("*/*.toml"):
-            data = tomllib.loads(path.read_text(encoding="utf-8"))
+            text = path.read_text(encoding="utf-8")
+            # Parsing the whole catalog takes long enough to stagger parallel requests.
+            if "prompt_max_chars" not in text:
+                continue
+            data = tomllib.loads(text)
             limit = data.get("general", {}).get("prompt_max_chars")
             if limit and data.get("endpoint") == endpoint:
                 if len(prompt) > limit:
