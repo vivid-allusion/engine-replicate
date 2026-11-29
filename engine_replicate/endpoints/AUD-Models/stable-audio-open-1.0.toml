@@ -1,0 +1,61 @@
+id = "stable-audio-open-1.0"
+label = "Stable Audio Open 1.0"
+category = "AUD"
+platform = "replicate"
+endpoint = "stackadoc/stable-audio-open-1.0:9aff84a639f96d0f7e6081cdea002d15133d0043727f849c40abdd166b7c75a8"
+description = "Stable Audio Open 1.0: sound effects from words."
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = ""
+
+[params.seconds_start]
+label = "Seconds Start"
+type = "integer"
+default = 0
+
+[params.seconds_total]
+label = "Seconds Total"
+type = "integer"
+default = 8
+
+[params.cfg_scale]
+label = "Cfg Scale"
+type = "number"
+default = 6
+
+[params.steps]
+label = "Steps"
+type = "integer"
+default = 100
+
+[params.seed]
+label = "Seed"
+type = "integer"
+default = -1
+
+[params.sampler_type]
+label = "Sampler Type"
+type = "text"
+default = "dpmpp-3m-sde"
+
+[params.sigma_min]
+label = "Sigma Min"
+type = "number"
+default = 0.03
+
+[params.sigma_max]
+label = "Sigma Max"
+type = "integer"
+default = 500
+
+[params.init_noise_level]
+label = "Init Noise Level"
+type = "number"
+default = 1
+
+[params.batch_size]
+label = "Batch Size"
+type = "integer"
+default = 1

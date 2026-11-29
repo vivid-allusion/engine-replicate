@@ -1,0 +1,48 @@
+id = "audiogen"
+label = "AudioGen"
+category = "AUD"
+platform = "replicate"
+endpoint = "sepal/audiogen:154b3e5141493cb1b8cec976d9aa90f2b691137e39ad906d2421b74c2a8c52b8"
+description = "AudioGen: sound effects from words."
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 3
+min = 1
+max = 10
+description = "Max duration of the sound"
+
+[params.top_k]
+label = "Top K"
+type = "integer"
+default = 250
+description = "Reduces sampling to the k most likely tokens."
+
+[params.top_p]
+label = "Top P"
+type = "number"
+default = 0
+description = "Reduces sampling to tokens with cumulative probability of p. When set to  `0` (default), top_k sampling is used."
+
+[params.temperature]
+label = "Temperature"
+type = "number"
+default = 1
+description = "Controls the 'conservativeness' of the sampling process. Higher temperature means more diversity."
+
+[params.classifier_free_guidance]
+label = "Classifier Free Guidance"
+type = "integer"
+default = 3
+description = "Increases the influence of inputs on the output. Higher values produce lower-varience outputs that adhere more closely to inputs."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "wav"
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+]
+description = "Output format for generated audio."

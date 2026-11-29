@@ -1,0 +1,28 @@
+id = "tango"
+label = "Tango"
+category = "AUD"
+platform = "replicate"
+endpoint = "declare-lab/tango:740e4f5e59bd3b871c9e5b4efbff7ded516d40aa6abf4e95fd5e8dd149b7bc3f"
+description = "Tango: sound effects from words."
+
+[params.model]
+label = "Model"
+type = "select"
+default = "tango2"
+options = [
+  { value = "tango2", label = "tango2" },
+  { value = "tango2-full", label = "tango2-full" },
+]
+description = "choose a model"
+
+[params.steps]
+label = "Steps"
+type = "integer"
+default = 100
+description = "inference steps"
+
+[params.guidance]
+label = "Guidance"
+type = "number"
+default = 3
+description = "guidance scale"

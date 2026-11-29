@@ -1,0 +1,43 @@
+id = "audio-ldm"
+label = "AudioLDM"
+category = "AUD"
+platform = "replicate"
+endpoint = "haoheliu/audio-ldm:b61392adecdd660326fc9cfc5398182437dbe5e97b5decfb36e1a36de68b5b95"
+description = "AudioLDM: sound effects from words."
+
+[general]
+prompt_param = "text"
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = "5.0"
+options = [
+  { value = "2.5", label = "2.5" },
+  { value = "5.0", label = "5.0" },
+  { value = "7.5", label = "7.5" },
+  { value = "10.0", label = "10.0" },
+  { value = "12.5", label = "12.5" },
+  { value = "15.0", label = "15.0" },
+  { value = "17.5", label = "17.5" },
+  { value = "20.0", label = "20.0" },
+]
+description = "Duration of the generated audio (in seconds). Higher duration may OOM."
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 2.5
+description = "Guidance scale for the model. (Large scale -> better quality and relavancy to text; small scale -> better diversity)"
+
+[params.random_seed]
+label = "Random Seed"
+type = "integer"
+optional = true
+description = "Random seed for the model (optional)"
+
+[params.n_candidates]
+label = "N Candidates"
+type = "integer"
+default = 3
+description = "Return the best of n different candidate audios"

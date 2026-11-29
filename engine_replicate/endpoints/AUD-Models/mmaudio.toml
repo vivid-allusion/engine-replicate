@@ -1,0 +1,42 @@
+id = "mmaudio"
+label = "MMAudio"
+category = "AUD"
+platform = "replicate"
+endpoint = "zsxkib/mmaudio:62871fb59889b2d7c13777f08deb3b36bdff88f7e1d53a50ad7694548a41b484"
+description = "MMAudio: sound effects from words."
+
+[general]
+slots = ["video", "image"]
+
+[params.negative_prompt]
+label = "Negative Prompt"
+type = "text"
+default = "music"
+description = "Negative prompt to avoid certain sounds"
+
+[params.duration]
+label = "Duration"
+type = "number"
+default = 8
+min = 1
+description = "Duration of output in seconds"
+
+[params.num_steps]
+label = "Num Steps"
+type = "integer"
+default = 25
+description = "Number of inference steps"
+
+[params.cfg_strength]
+label = "Cfg Strength"
+type = "number"
+default = 4.5
+min = 1
+description = "Guidance strength (CFG)"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+min = -1
+description = "Random seed. Use -1 or leave blank to randomize the seed"

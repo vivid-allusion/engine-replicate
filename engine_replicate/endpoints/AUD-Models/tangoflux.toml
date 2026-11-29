@@ -1,0 +1,28 @@
+id = "tangoflux"
+label = "TangoFlux"
+category = "AUD"
+platform = "replicate"
+endpoint = "declare-lab/tangoflux:fcdc421786888a045329d7c4e1874764433a2516b21f4c34bd3da4e054d04cf9"
+description = "TangoFlux: sound effects from words."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 10
+description = "Duration of the output audio in seconds"
+
+[params.steps]
+label = "Steps"
+type = "integer"
+default = 25
+min = 1
+max = 200
+description = "Number of inference steps"
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 4.5
+min = 1
+max = 20
+description = "Scale for classifier-free guidance"
