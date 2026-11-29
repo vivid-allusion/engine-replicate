@@ -36,8 +36,11 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 ENDPOINTS_DIR = REPO_ROOT / "engine_replicate" / "endpoints"
-# Defaults chosen on purpose: the server's is speech translation, ours is text to speech.
-DEFAULT_OVERRIDES = {("seamless-communication", "task_name"): "T2ST (Text to Speech translation)"}
+# Defaults chosen on purpose: ours is text to speech, not speech translation, and a sound, not a video.
+DEFAULT_OVERRIDES = {
+    ("seamless-communication", "task_name"): "T2ST (Text to Speech translation)",
+    ("hunyuanvideo-foley", "return_audio"): True,
+}
 # The server types these as plain strings, but they take a file's URL.
 URL_INPUTS_TYPED_AS_TEXT = {"audio_url"}
 

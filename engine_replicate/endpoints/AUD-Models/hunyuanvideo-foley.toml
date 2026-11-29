@@ -1,0 +1,38 @@
+id = "hunyuanvideo-foley"
+label = "HunyuanVideo-Foley"
+category = "AUD"
+platform = "replicate"
+endpoint = "tencent/hunyuanvideo-foley:88045928bb97971cffefabfc05a4e55e5bb1c96d475ad4ecc3d229d9169758ae"
+description = "HunyuanVideo-Foley: sound effects for a video clip."
+
+[general]
+image_url_param = "video"
+prompt_optional = true
+
+[params.neg_prompt]
+label = "Negative Prompt"
+type = "text"
+optional = true
+description = "Sounds to avoid"
+
+[params.guidance_scale]
+label = "Guidance Scale"
+type = "number"
+default = 4.5
+min = 0
+max = 20
+description = "Guidance strength"
+
+[params.num_inference_steps]
+label = "Num Inference Steps"
+type = "integer"
+default = 50
+min = 1
+max = 200
+description = "Denoising steps"
+
+[params.return_audio]
+label = "Return Audio"
+type = "boolean"
+default = true
+description = "Return the sound only; off returns the video with sound"

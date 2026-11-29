@@ -1,0 +1,57 @@
+id = "video-to-sfx-v1.5"
+label = "Mirelo Video to SFX v1.5"
+category = "AUD"
+platform = "replicate"
+endpoint = "mirelo/video-to-sfx-v1.5:f99a9a209ebc224d7c5b76f541da58689a8f0579cf137e1612d6b6dd14aee9ea"
+description = "Mirelo v1.5: sound effects for a video clip."
+
+[general]
+image_url_param = "video_path"
+prompt_param = "text_prompt"
+prompt_optional = true
+
+[params.num_samples]
+label = "Num Samples"
+type = "integer"
+default = 2
+min = 1
+max = 4
+description = "Number of takes to generate"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 10
+min = 1
+max = 10
+description = "Duration of the generated sound effects in seconds"
+
+[params.creativity_coef]
+label = "Creativity Coef"
+type = "number"
+default = 4.5
+min = 1
+max = 10
+description = "Higher values are more creative"
+
+[params.steps]
+label = "Steps"
+type = "integer"
+default = 25
+min = 1
+max = 30
+description = "Processing steps. Higher may improve quality but takes longer"
+
+[params.start_offset]
+label = "Start Offset"
+type = "number"
+default = 0
+min = 0
+max = 300
+description = "Where in the video (seconds) to start generating audio from"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "Use -1 or leave blank to randomize the seed"

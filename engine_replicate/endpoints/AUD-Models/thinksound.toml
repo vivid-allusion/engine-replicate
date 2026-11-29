@@ -1,0 +1,40 @@
+id = "thinksound"
+label = "ThinkSound"
+category = "AUD"
+platform = "replicate"
+endpoint = "zsxkib/thinksound:40d08f9f569e91a5d72f6795ebed75178c185b0434699a98c07fc5f566efb2d4"
+description = "ThinkSound: sound effects for a video clip."
+
+[general]
+image_url_param = "video"
+prompt_param = "cot"
+prompt_optional = true
+
+[params.caption]
+label = "Caption"
+type = "text"
+default = ""
+optional = true
+description = "Caption or title describing the video"
+
+[params.cfg_scale]
+label = "CFG Scale"
+type = "number"
+default = 5
+min = 1
+max = 20
+description = "Higher values follow conditioning more closely"
+
+[params.num_inference_steps]
+label = "Num Inference Steps"
+type = "integer"
+default = 24
+min = 10
+max = 100
+description = "More steps are higher quality but slower"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+optional = true
+description = "Leave blank for a random seed"

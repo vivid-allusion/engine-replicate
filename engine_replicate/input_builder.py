@@ -50,8 +50,10 @@ class InputBuilder:
         return not props or self._words_key() in props
 
     def _may_skip_prompt(self, item) -> bool:
-        """A picture with no words is a whole request for a model that has no prompt field."""
-        return bool(item.reference_urls) and not self._takes_prompt()
+        """Media with no words is a whole request when the model has no prompt field or its words are optional."""
+        return bool(item.reference_urls) and (
+            bool(self._profile.get("prompt_optional")) or not self._takes_prompt()
+        )
 
     def _reference_key(self) -> str:
         for key in ("image_url_param", "reference_param"):
