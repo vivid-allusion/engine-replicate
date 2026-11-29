@@ -1,0 +1,92 @@
+id = "rvc-v2"
+label = "RVC v2"
+category = "AUD"
+platform = "replicate"
+endpoint = "pseudoram/rvc-v2:d18e2e0a6a6d3af183cc09622cebba8555ec9a9e66983261fc64c8b1572b7dce"
+description = "RVC v2: changes your recording into another voice."
+
+[general]
+image_url_param = "input_audio"
+
+[params.rvc_model]
+label = "Rvc Model"
+type = "select"
+default = "Obama"
+options = [
+  { value = "Obama", label = "Obama" },
+  { value = "Trump", label = "Trump" },
+  { value = "Sandy", label = "Sandy" },
+  { value = "Rogan", label = "Rogan" },
+  { value = "CUSTOM", label = "CUSTOM" },
+]
+description = "RVC model for a specific voice. If using a custom model, this should match the name of the downloaded model. If a 'custom_rvc_model_download_url' is provided, this will be automatically set to the name of the downloaded model."
+
+[params.custom_rvc_model_download_url]
+label = "Custom Rvc Model Download Url"
+type = "text"
+optional = true
+description = "URL to download a custom RVC model. If provided, the model will be downloaded (if it doesn't already exist) and used for prediction, regardless of the 'rvc_model' value."
+
+[params.pitch_change]
+label = "Pitch Change"
+type = "number"
+default = 0
+description = "Adjust pitch of AI vocals in semitones. Use positive values to increase pitch, negative to decrease."
+
+[params.index_rate]
+label = "Index Rate"
+type = "number"
+default = 0.5
+min = 0
+max = 1
+description = "Control how much of the AI's accent to leave in the vocals."
+
+[params.filter_radius]
+label = "Filter Radius"
+type = "integer"
+default = 3
+min = 0
+max = 7
+description = "If >=3: apply median filtering to the harvested pitch results."
+
+[params.rms_mix_rate]
+label = "Rms Mix Rate"
+type = "number"
+default = 0.25
+min = 0
+max = 1
+description = "Control how much to use the original vocal's loudness (0) or a fixed loudness (1)."
+
+[params.f0_method]
+label = "F0 Method"
+type = "select"
+default = "rmvpe"
+options = [
+  { value = "rmvpe", label = "rmvpe" },
+  { value = "mangio-crepe", label = "mangio-crepe" },
+]
+description = "Pitch detection algorithm. 'rmvpe' for clarity in vocals, 'mangio-crepe' for smoother vocals."
+
+[params.crepe_hop_length]
+label = "Crepe Hop Length"
+type = "integer"
+default = 128
+description = "When `f0_method` is set to `mangio-crepe`, this controls how often it checks for pitch changes in milliseconds."
+
+[params.protect]
+label = "Protect"
+type = "number"
+default = 0.33
+min = 0
+max = 0.5
+description = "Control how much of the original vocals' breath and voiceless consonants to leave in the AI vocals. Set 0.5 to disable."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+]
+description = "wav for best quality and large file size, mp3 for decent quality and small file size."

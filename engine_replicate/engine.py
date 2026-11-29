@@ -464,6 +464,11 @@ class Engine(InputBuilder, RetryPolicy):
     ) -> list[Path]:
         if raw_output is None:
             return []
+        voice_id = None
+        if isinstance(raw_output, dict) and "voice_id" in raw_output:
+            # A cloned voice: only the preview is a file; the other fields are names
+            voice_id = raw_output["voice_id"]
+            raw_output = raw_output.get("preview") or []
         if isinstance(raw_output, dict) and any(
             k in raw_output for k in (*_SOUND_FIELDS, *_TRANSCRIPT_FIELDS)
         ):
@@ -482,6 +487,10 @@ class Engine(InputBuilder, RetryPolicy):
 
         ts = datetime.now().strftime("%y%m%d_%H%M%S")
         named_stem = _output_stem(stem, ts)
+        if voice_id:
+            # Written before the download, so a failed preview never loses the voice
+            with self._atomic_write(dest_dir / f"{named_stem}-{idx}.voice_id.txt") as f:
+                f.write(f"{voice_id}\n".encode())
         saved = []
         for i, item in enumerate(raw_output):
             if isinstance(item, str):

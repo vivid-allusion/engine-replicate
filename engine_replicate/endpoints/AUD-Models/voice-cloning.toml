@@ -1,0 +1,41 @@
+id = "voice-cloning"
+label = "MiniMax Voice Cloning"
+category = "AUD"
+platform = "replicate"
+endpoint = "minimax/voice-cloning"
+description = "MiniMax Voice Cloning: clones a voice from a recording so it can be used again."
+
+[general]
+image_url_param = "voice_file"
+
+[params.model]
+label = "Model"
+type = "select"
+default = "speech-02-turbo"
+options = [
+  { value = "speech-2.6-turbo", label = "speech-2.6-turbo" },
+  { value = "speech-2.6-hd", label = "speech-2.6-hd" },
+  { value = "speech-02-turbo", label = "speech-02-turbo" },
+  { value = "speech-02-hd", label = "speech-02-hd" },
+]
+description = "The text-to-speech model to train"
+
+[params.accuracy]
+label = "Accuracy"
+type = "number"
+default = 0.7
+min = 0
+max = 1
+description = "Text validation accuracy threshold (0-1)"
+
+[params.need_noise_reduction]
+label = "Need Noise Reduction"
+type = "boolean"
+default = false
+description = "Enable noise reduction. Use this if the voice file has background noise."
+
+[params.need_volume_normalization]
+label = "Need Volume Normalization"
+type = "boolean"
+default = false
+description = "Enable volume normalization"

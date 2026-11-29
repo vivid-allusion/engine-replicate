@@ -1,0 +1,58 @@
+id = "singing-voice-conversion"
+label = "Singing Voice Conversion"
+category = "AUD"
+platform = "replicate"
+endpoint = "lucataco/singing_voice_conversion:f29872ee3557e0186735048f1d6de98a52518ae5c49e19453b3fdaad710bdc2b"
+description = "Singing Voice Conversion: a song re-sung in a well-known singer's voice."
+
+[general]
+image_url_param = "source_audio"
+
+[params.target_singer]
+label = "Target Singer"
+type = "select"
+default = "Taylor Swift"
+options = [
+  { value = "Adele", label = "Adele" },
+  { value = "Beyonce", label = "Beyonce" },
+  { value = "Bruno Mars", label = "Bruno Mars" },
+  { value = "John Mayer", label = "John Mayer" },
+  { value = "Michael Jackson", label = "Michael Jackson" },
+  { value = "Taylor Swift", label = "Taylor Swift" },
+  { value = "Jacky Cheung 张学友", label = "Jacky Cheung 张学友" },
+  { value = "Jian Li 李健", label = "Jian Li 李健" },
+  { value = "Feng Wang 汪峰", label = "Feng Wang 汪峰" },
+  { value = "Faye Wong 王菲", label = "Faye Wong 王菲" },
+  { value = "Yijie Shi 石倚洁", label = "Yijie Shi 石倚洁" },
+  { value = "Tsai Chin 蔡琴", label = "Tsai Chin 蔡琴" },
+  { value = "Ying Na 那英", label = "Ying Na 那英" },
+  { value = "Eason Chan 陈奕迅", label = "Eason Chan 陈奕迅" },
+  { value = "David Tao 陶喆", label = "David Tao 陶喆" },
+]
+description = "Target singer to convert audio to"
+
+[params.pitch_shift_control]
+label = "Pitch Shift Control"
+type = "select"
+default = "Auto Shift"
+options = [
+  { value = "Auto Shift", label = "Auto Shift" },
+  { value = "Key Shift", label = "Key Shift" },
+]
+description = "Pitch shift control"
+
+[params.key_shift_mode]
+label = "Key Shift Mode"
+type = "integer"
+default = 0
+min = -6
+max = 6
+description = "Key shift values"
+
+[params.diffusion_inference_steps]
+label = "Diffusion Inference Steps"
+type = "integer"
+default = 1000
+min = 0
+max = 1000
+description = "Diffusion inference steps"

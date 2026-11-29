@@ -1,0 +1,159 @@
+id = "realistic-voice-cloning"
+label = "Realistic Voice Cloning"
+category = "AUD"
+platform = "replicate"
+endpoint = "zsxkib/realistic-voice-cloning:0a9c7c558af4c0f20667c1bd1260ce32a2879944a0b9e44e1398660c077b1550"
+description = "Realistic Voice Cloning: a song cover sung in another voice."
+
+[general]
+image_url_param = "song_input"
+
+[params.rvc_model]
+label = "Rvc Model"
+type = "select"
+default = "Squidward"
+options = [
+  { value = "Squidward", label = "Squidward" },
+  { value = "MrKrabs", label = "MrKrabs" },
+  { value = "Plankton", label = "Plankton" },
+  { value = "Drake", label = "Drake" },
+  { value = "Vader", label = "Vader" },
+  { value = "Trump", label = "Trump" },
+  { value = "Biden", label = "Biden" },
+  { value = "Obama", label = "Obama" },
+  { value = "Guitar", label = "Guitar" },
+  { value = "Voilin", label = "Voilin" },
+  { value = "CUSTOM", label = "CUSTOM" },
+]
+description = "RVC model for a specific voice. If using a custom model, this should match the name of the downloaded model. If a 'custom_rvc_model_download_url' is provided, this will be automatically set to the name of the downloaded model."
+
+[params.custom_rvc_model_download_url]
+label = "Custom Rvc Model Download Url"
+type = "text"
+optional = true
+description = "URL to download a custom RVC model. If provided, the model will be downloaded (if it doesn't already exist) and used for prediction, regardless of the 'rvc_model' value."
+
+[params.pitch_change]
+label = "Pitch Change"
+type = "select"
+default = "no-change"
+options = [
+  { value = "no-change", label = "no-change" },
+  { value = "male-to-female", label = "male-to-female" },
+  { value = "female-to-male", label = "female-to-male" },
+]
+description = "Adjust pitch of AI vocals. Options: `no-change`, `male-to-female`, `female-to-male`."
+
+[params.index_rate]
+label = "Index Rate"
+type = "number"
+default = 0.5
+min = 0
+max = 1
+description = "Control how much of the AI's accent to leave in the vocals."
+
+[params.filter_radius]
+label = "Filter Radius"
+type = "integer"
+default = 3
+min = 0
+max = 7
+description = "If >=3: apply median filtering median filtering to the harvested pitch results."
+
+[params.rms_mix_rate]
+label = "Rms Mix Rate"
+type = "number"
+default = 0.25
+min = 0
+max = 1
+description = "Control how much to use the original vocal's loudness (0) or a fixed loudness (1)."
+
+[params.pitch_detection_algorithm]
+label = "Pitch Detection Algorithm"
+type = "select"
+default = "rmvpe"
+options = [
+  { value = "rmvpe", label = "rmvpe" },
+  { value = "mangio-crepe", label = "mangio-crepe" },
+]
+description = "Best option is rmvpe (clarity in vocals), then mangio-crepe (smoother vocals)."
+
+[params.crepe_hop_length]
+label = "Crepe Hop Length"
+type = "integer"
+default = 128
+description = "When `pitch_detection_algo` is set to `mangio-crepe`, this controls how often it checks for pitch changes in milliseconds. Lower values lead to longer conversions and higher risk of voice cracks, but better pitch accuracy."
+
+[params.protect]
+label = "Protect"
+type = "number"
+default = 0.33
+min = 0
+max = 0.5
+description = "Control how much of the original vocals' breath and voiceless consonants to leave in the AI vocals. Set 0.5 to disable."
+
+[params.main_vocals_volume_change]
+label = "Main Vocals Volume Change"
+type = "number"
+default = 0
+description = "Control volume of main AI vocals. Use -3 to decrease the volume by 3 decibels, or 3 to increase the volume by 3 decibels."
+
+[params.backup_vocals_volume_change]
+label = "Backup Vocals Volume Change"
+type = "number"
+default = 0
+description = "Control volume of backup AI vocals."
+
+[params.instrumental_volume_change]
+label = "Instrumental Volume Change"
+type = "number"
+default = 0
+description = "Control volume of the background music/instrumentals."
+
+[params.pitch_change_all]
+label = "Pitch Change All"
+type = "number"
+default = 0
+description = "Change pitch/key of background music, backup vocals and AI vocals in semitones. Reduces sound quality slightly."
+
+[params.reverb_size]
+label = "Reverb Size"
+type = "number"
+default = 0.15
+min = 0
+max = 1
+description = "The larger the room, the longer the reverb time."
+
+[params.reverb_wetness]
+label = "Reverb Wetness"
+type = "number"
+default = 0.2
+min = 0
+max = 1
+description = "Level of AI vocals with reverb."
+
+[params.reverb_dryness]
+label = "Reverb Dryness"
+type = "number"
+default = 0.8
+min = 0
+max = 1
+description = "Level of AI vocals without reverb."
+
+[params.reverb_damping]
+label = "Reverb Damping"
+type = "number"
+default = 0.7
+min = 0
+max = 1
+description = "Absorption of high frequencies in the reverb."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+]
+description = "wav for best quality and large file size, mp3 for decent quality and small file size."

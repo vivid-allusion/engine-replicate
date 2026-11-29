@@ -1,0 +1,52 @@
+id = "autotune"
+label = "Autotune"
+category = "AUD"
+platform = "replicate"
+endpoint = "nateraw/autotune:53d58aea27ccd949e5f9d77e4b2a74ffe90e1fa534295b257cea50f011e233dd"
+description = "Autotune: pulls the pitch of your singing onto a scale."
+
+[general]
+image_url_param = "audio_file"
+
+[params.scale]
+label = "Scale"
+type = "select"
+default = "closest"
+options = [
+  { value = "closest", label = "closest" },
+  { value = "A:maj", label = "A:maj" },
+  { value = "A:min", label = "A:min" },
+  { value = "Bb:maj", label = "Bb:maj" },
+  { value = "Bb:min", label = "Bb:min" },
+  { value = "B:maj", label = "B:maj" },
+  { value = "B:min", label = "B:min" },
+  { value = "C:maj", label = "C:maj" },
+  { value = "C:min", label = "C:min" },
+  { value = "Db:maj", label = "Db:maj" },
+  { value = "Db:min", label = "Db:min" },
+  { value = "D:maj", label = "D:maj" },
+  { value = "D:min", label = "D:min" },
+  { value = "Eb:maj", label = "Eb:maj" },
+  { value = "Eb:min", label = "Eb:min" },
+  { value = "E:maj", label = "E:maj" },
+  { value = "E:min", label = "E:min" },
+  { value = "F:maj", label = "F:maj" },
+  { value = "F:min", label = "F:min" },
+  { value = "Gb:maj", label = "Gb:maj" },
+  { value = "Gb:min", label = "Gb:min" },
+  { value = "G:maj", label = "G:maj" },
+  { value = "G:min", label = "G:min" },
+  { value = "Ab:maj", label = "Ab:maj" },
+  { value = "Ab:min", label = "Ab:min" },
+]
+description = "Strategy for normalizing audio."
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "wav"
+options = [
+  { value = "wav", label = "wav" },
+  { value = "mp3", label = "mp3" },
+]
+description = "Output format for generated audio."
