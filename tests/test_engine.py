@@ -1186,3 +1186,16 @@ class TestTimeoutRetryability:
 
     def test_builtin_timeout_error_is_retryable(self):
         assert Engine._classify_error(TimeoutError("timed out")) == "retryable"
+
+
+class TestBlankParamsLeftOut:
+    def test_blank_params_dropped_real_values_kept(self):
+        engine = Engine({"endpoint": "a/b"}, "/tmp/out")
+        engine._input_props_cache = {"steps": {"type": "integer"}}
+        item = InputFile(path="a.md", prompt="hi")
+        params = {
+            "seed": "", "ws": "  ", "none": None, "l": [], "d": {},
+            "zero": 0, "flag": False, "ar": "16:9", "steps": "2",
+        }
+        out = engine._build_replicate_input(params, item.prompt, item, "image")
+        assert out == {"zero": 0, "flag": False, "ar": "16:9", "steps": 2, "prompt": "hi"}

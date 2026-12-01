@@ -16,12 +16,20 @@ from .datatypes import EngineError
 _URL_LIST_SLOT_SUFFIXES = ("_urls", "_images", "_videos", "_audios")
 
 
+def _is_unset(value: Any) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return not value.strip()
+    return isinstance(value, (list, dict, tuple)) and not value
+
+
 class InputBuilder:
     def _build_replicate_input(
         self, params: dict, prompt: str, item, media_type: str
     ) -> dict:
         props = self._input_props()
-        replicate_input = {k: self._coerce_param_value(k, v, props) for k, v in params.items()}
+        replicate_input = {k: self._coerce_param_value(k, v, props) for k, v in params.items() if not _is_unset(v)}
         replicate_input.pop("prompt_prefix", None)
         replicate_input.pop("prompt_suffix", None)
 
