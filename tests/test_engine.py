@@ -1191,7 +1191,7 @@ class TestTimeoutRetryability:
 class TestBlankParamsLeftOut:
     def test_blank_params_dropped_real_values_kept(self):
         engine = Engine({"endpoint": "a/b"}, "/tmp/out")
-        engine._input_props_cache = {"steps": {"type": "integer"}}
+        engine._input_props_cache = {"steps": {"type": "integer"}, "prompt": {"type": "string"}}
         item = InputFile(path="a.md", prompt="hi")
         params = {
             "seed": "", "ws": "  ", "none": None, "l": [], "d": {},
