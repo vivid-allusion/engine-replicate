@@ -2,11 +2,11 @@
 
 Engine wrapper for the [Replicate](https://replicate.com) API.
 
-Part of Helmer's Generator / Engine architecture (Helmer → Transceiver → Generator → Engine). This repo wraps the `replicate` Python SDK behind a
+Part of the host app's Generator / Engine architecture (host app → Transceiver → Generator → Engine). This repo wraps the `replicate` Python SDK behind a
 uniform interface that Generators (Image Generator, Video Generator, etc.) call.
 The Generator never imports `replicate` directly — it calls this Engine.
 
-See `docs/architecture/ENGINE_CONTRACT.md` in the helmer-transceiver repo for the full
+See the Transceiver's engine contract for the full
 interface contract.
 
 ## Quick start
@@ -74,7 +74,7 @@ Endpoint TOML definitions live in `engine_replicate/endpoints/`. Each file defin
 valid parameter ranges (aspect_ratio, resolution, etc.) — the "bounds" that
 the ActionWizard reads to build select menus. When a new Replicate-hosted
 model drops, add a TOML file here and send a PR. `git pull` the Engine repo
-→ new model appears as an option in Helmer.
+→ new model appears as an option in the host app.
 
 ## Repo structure
 
@@ -84,7 +84,7 @@ engine-replicate/
 │   ├── __init__.py      ← re-exports Engine, InputFile, OutputFile, etc.
 │   ├── engine.py        ← Engine class — all Replicate SDK calls live here
 │   ├── datatypes.py     ← InputFile, OutputFile, ProgressEvent, EngineError
-│   ├── metadata.py      ← zero-dependency constants (Helmer imports this)
+│   ├── metadata.py      ← zero-dependency constants (the host app imports this)
 │   ├── endpoints/
 │   │   ├── IMG-Models/  ← image model TOML definitions
 │   │   ├── VID-Models/  ← video model TOML definitions
@@ -99,7 +99,7 @@ engine-replicate/
 └── README.md
 ```
 
-See `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver.
+See the Transceiver's engine contract.
 
 ## License
 

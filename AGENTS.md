@@ -1,12 +1,12 @@
 ## Architecture: Engine SDK Wrapper
 
-This repo is an **Engine** in the Helmer ecosystem. It wraps the
+This repo is an **Engine** in the host app ecosystem. It wraps the
 **Replicate** API and exposes a uniform interface that Generators call.
 
 ### The layers
 
 ```
-Helmer → Transceiver (helmer-transceiver) → Generator (Image or Video Generator) → **Replicate Engine** → Provider API
+Host app → Transceiver → Generator (Image or Video Generator) → **Replicate Engine** → Provider API
 ```
 
 Generators like Image Generator and Video Generator are SDK-agnostic. The
@@ -32,7 +32,7 @@ Transceiver discovers this Engine and loads it for them; they call
   API key, invalid profile, provider auth rejection.
 - **`datatypes.py`** defines InputFile, OutputFile, ProgressEvent,
   EngineError. Single source of truth per Engine.
-- **`metadata.py`** is zero-dependency (stdlib only). Helmer imports this
+- **`metadata.py`** is zero-dependency (stdlib only). The host app imports this
   (NOT engine.py) to read PROVIDER_NAME for the provider name. This avoids
   pulling in the **Replicate** SDK transitively.
 - **`endpoints/`** TOMLs are the canonical model catalog. One file per model,
@@ -96,7 +96,7 @@ The rules, hard:
 
 ### Engine discovery
 
-The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceiver) finds this Engine:
+The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in the Transceiver repo) finds this Engine:
 - Repo directory: `engine-replicate` 
 - Python package: `engine_replicate`
 - The loader handles the hyphen→underscore mapping
@@ -108,7 +108,7 @@ The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceive
 |------|---------|
 | `engine_replicate/engine.py` | Engine implementation — all SDK calls live here |
 | `engine_replicate/datatypes.py` | InputFile, OutputFile, ProgressEvent, EngineError |
-| `engine_replicate/metadata.py` | Zero-dependency identity constants (Helmer reads this) |
+| `engine_replicate/metadata.py` | Zero-dependency identity constants (the host app reads this) |
 | `engine_replicate/__init__.py` | Re-exports Engine + all datatypes + `list_standby_profiles(media_type)` shelf selector |
 | `engine_replicate/endpoints/` | TOML model catalog (IMG/VID/TXT/Vision) |
 | `engine_replicate/profiles/standby/` | Publishable YAML profiles by category (IMG/VID) |
@@ -120,5 +120,5 @@ The Transceiver (`hhc/engines.py`, `hhc/engine_registry.py` in helmer-transceive
 
 ### Reference
 
-Loader-side contract: `docs/architecture/ENGINE_CONTRACT.md` in helmer-transceiver (this repo's own engine rules above are gold).
+Loader-side contract: the Transceiver's engine contract (this repo's own engine rules above are gold).
 Session history: see [docs/HISTORY.md](docs/HISTORY.md).
